@@ -28,6 +28,10 @@
       backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
+    .modal-backdrop {
+      background: rgba(5, 6, 10, 0.82);
+      backdrop-filter: blur(8px);
+    }
     .live-dot {
       box-shadow: 0 0 0 0 rgba(39, 244, 210, 0.8);
       animation: pulse-ring 2s infinite;
@@ -62,7 +66,7 @@
 <body class="pitwall-grid min-h-screen flex flex-col">
 
   <!-- Yläpalkki -->
-  <header class="border-b border-white/10 bg-[#090a0f]/95 sticky top-0 z-50 backdrop-blur-md">
+  <header class="border-b border-white/10 bg-[#090a0f]/95 sticky top-0 z-40 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <div class="bg-[#e10600] text-white font-black italic text-xl px-2.5 py-1 rounded tracking-tighter f1-font">
@@ -78,7 +82,7 @@
               <span id="api-status-badge">VIRALLISET 2026 TULOKSET</span>
             </span>
           </div>
-          <p id="last-updated" class="text-[11px] text-gray-400">Kauden 2026 kaikki 23 ajettua GP:tä • Lähde: Formula1.com / FIA</p>
+          <p id="last-updated" class="text-[11px] text-gray-400">Klikkaa mitä tahansa kuljettajan nimeä avataksesi kuljettajaprofiilin • 23 / 23 GP:tä</p>
         </div>
       </div>
 
@@ -107,33 +111,36 @@
           <span>Kauden päätös • Osakilpailu 23 / 23 (6.12.2026)</span>
         </div>
         <h2 class="text-2xl sm:text-3xl font-black f1-font uppercase text-white tracking-tight">Abu Dhabi Grand Prix 2026</h2>
-        <p class="text-sm text-gray-400 mt-0.5">Yas Marina Circuit • Voittoaika: 1:27:36.635 • Paalupaikka: Isack Hadjar (1:23.956)</p>
+        <p class="text-sm text-gray-400 mt-0.5">Yas Marina Circuit • Voittoaika: 1:27:36.635 • Paalupaikka: <button onclick="openDriverModal('HAD')" class="text-white hover:text-[#e10600] underline decoration-white/30 cursor-pointer">Isack Hadjar</button> (1:23.956)</p>
       </div>
 
       <div class="grid grid-cols-3 gap-2.5 sm:gap-3 w-full lg:w-auto">
-        <div class="bg-white/[0.04] rounded-xl p-3 border border-yellow-500/30 text-center min-w-[115px]">
+        <button onclick="openDriverModal('VER')" class="bg-white/[0.04] hover:bg-white/[0.08] transition rounded-xl p-3 border border-yellow-500/30 text-center min-w-[115px] cursor-pointer">
           <div class="text-[11px] font-extrabold text-yellow-400 tracking-wider">1. SIJA • P1</div>
           <div class="font-bold text-sm text-white truncate mt-1">M. Verstappen</div>
           <div class="text-[11px] text-gray-400 mt-0.5">Red Bull Racing</div>
-        </div>
-        <div class="bg-white/[0.04] rounded-xl p-3 border border-gray-400/30 text-center min-w-[115px]">
+        </button>
+        <button onclick="openDriverModal('PIA')" class="bg-white/[0.04] hover:bg-white/[0.08] transition rounded-xl p-3 border border-gray-400/30 text-center min-w-[115px] cursor-pointer">
           <div class="text-[11px] font-extrabold text-gray-300 tracking-wider">2. SIJA • P2</div>
           <div class="font-bold text-sm text-white truncate mt-1">O. Piastri</div>
           <div class="text-[11px] text-gray-400 mt-0.5">+1.672s • McLaren</div>
-        </div>
-        <div class="bg-white/[0.04] rounded-xl p-3 border border-amber-600/30 text-center min-w-[115px]">
+        </button>
+        <button onclick="openDriverModal('ANT')" class="bg-white/[0.04] hover:bg-white/[0.08] transition rounded-xl p-3 border border-amber-600/30 text-center min-w-[115px] cursor-pointer">
           <div class="text-[11px] font-extrabold text-amber-500 tracking-wider">3. SIJA • P3</div>
           <div class="font-bold text-sm text-white truncate mt-1">K. Antonelli</div>
           <div class="text-[11px] text-gray-400 mt-0.5">+2.315s • Mercedes</div>
-        </div>
+        </button>
       </div>
     </section>
 
     <!-- KPI-yhteenvetokortit -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="glass-panel rounded-xl p-4">
+      <div onclick="openDriverModal('ANT')" class="glass-panel hover:border-white/25 transition rounded-xl p-4 cursor-pointer">
         <div class="text-xs text-gray-400 uppercase font-semibold tracking-wider">Kuljettajien maailmanmestari</div>
-        <div class="text-xl font-black f1-font uppercase text-white mt-1">Andrea Kimi Antonelli</div>
+        <div class="text-xl font-black f1-font uppercase text-white mt-1 flex items-center justify-between">
+          <span>Andrea Kimi Antonelli</span>
+          <span class="text-xs text-[#27F4D2] font-normal">Profiili →</span>
+        </div>
         <div class="text-xs text-[#27F4D2] font-bold mt-1">442 pistettä • 10 voittoa • 15 podiumia</div>
       </div>
       <div class="glass-panel rounded-xl p-4">
@@ -144,7 +151,10 @@
       <div class="glass-panel rounded-xl p-4">
         <div class="text-xs text-gray-400 uppercase font-semibold tracking-wider">Mestaruustaistelun ero</div>
         <div class="text-xl font-black f1-font uppercase text-white mt-1">101 pistettä</div>
-        <div class="text-xs text-gray-400 mt-1">Antonelli (442) vs. Verstappen (341)</div>
+        <div class="text-xs text-gray-400 mt-1">
+          <button onclick="openDriverModal('ANT')" class="hover:text-white underline decoration-white/25 cursor-pointer">Antonelli (442)</button> vs. 
+          <button onclick="openDriverModal('VER')" class="hover:text-white underline decoration-white/25 cursor-pointer">Verstappen (341)</button>
+        </div>
       </div>
       <div class="glass-panel rounded-xl p-4">
         <div class="text-xs text-gray-400 uppercase font-semibold tracking-wider">Kauden pistekeskiarvo (Mestari)</div>
@@ -183,13 +193,16 @@
 
     <!-- NÄKYMÄ 1: MM-TAULUKOT -->
     <section id="view-standings" class="space-y-4">
-      <div class="flex gap-2">
-        <button onclick="setStandingsSub('drivers')" id="sub-drivers" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white/15 text-white border border-white/20 cursor-pointer">
-          Kuljettajien MM (25)
-        </button>
-        <button onclick="setStandingsSub('constructors')" id="sub-constructors" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-transparent text-gray-400 hover:text-white border border-white/10 cursor-pointer">
-          Valmistajien MM (11)
-        </button>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex gap-2">
+          <button onclick="setStandingsSub('drivers')" id="sub-drivers" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white/15 text-white border border-white/20 cursor-pointer">
+            Kuljettajien MM (25)
+          </button>
+          <button onclick="setStandingsSub('constructors')" id="sub-constructors" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-transparent text-gray-400 hover:text-white border border-white/10 cursor-pointer">
+            Valmistajien MM (11)
+          </button>
+        </div>
+        <span class="text-xs text-gray-400">Vinkki: Klikkaa kuljettajan nimeä nähdäksesi kaikki 23 GP-tulosta ja uratilastot</span>
       </div>
 
       <!-- Kuljettajataulukko -->
@@ -241,7 +254,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <h3 class="text-lg font-black f1-font uppercase text-white">Kauden 2026 pistekehitys (GP 1–23)</h3>
-            <p class="text-xs text-gray-400">Virallinen kumulatiivinen pistekertymä osakilpailuittain • Vie hiiri pisteen päälle nähdäksesi osakilpailukohtaisen saldon</p>
+            <p class="text-xs text-gray-400">Virallinen kumulatiivinen pistekertymä osakilpailuittain • Klikkaa kuljettajaa selitteestä avataksesi profiilin</p>
           </div>
           <div id="chart-legend" class="flex flex-wrap gap-2.5 text-xs"></div>
         </div>
@@ -295,6 +308,39 @@
 
   </main>
 
+  <!-- KULJETTAJAPROFIILI-MODAALI -->
+  <div id="driver-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 modal-backdrop" onclick="if(event.target === this) closeDriverModal()">
+    <div class="glass-panel border border-white/15 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Modaalin yläpalkki -->
+      <div id="modal-header" class="p-5 sm:p-6 border-b border-white/10 flex items-start justify-between gap-4 relative overflow-hidden">
+        <div id="modal-team-accent" class="absolute inset-x-0 top-0 h-1.5"></div>
+        <div class="flex items-center gap-4">
+          <div id="modal-car-number" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center font-black italic text-2xl sm:text-3xl f1-font bg-white/5 border border-white/10 shrink-0">
+            12
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="modal-team-badge" class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-white/10">Mercedes</span>
+              <span id="modal-rank-badge" class="text-xs font-bold text-gray-300 bg-white/5 px-2.5 py-0.5 rounded border border-white/10">MM-sija #1</span>
+              <span id="modal-nationality" class="text-xs text-gray-400">Italia</span>
+            </div>
+            <h2 id="modal-driver-name" class="text-2xl sm:text-3xl font-black f1-font uppercase text-white mt-1 tracking-tight">Kimi Antonelli</h2>
+            <p id="modal-bio-meta" class="text-xs text-gray-400 mt-0.5">Syntynyt 25.8.2006 • F1-debyytti: 2025</p>
+          </div>
+        </div>
+
+        <button onclick="closeDriverModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white transition cursor-pointer shrink-0" aria-label="Sulje">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modaalin vieritettävä sisältö -->
+      <div id="modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-6"></div>
+    </div>
+  </div>
+
   <script>
     const TEAM_COLORS = {
       mercedes: '#27F4D2',
@@ -310,36 +356,284 @@
       cadillac: '#FFD700'
     };
 
-    // Viralliset kauden 2026 kuljettajatilastot (23/23 GP:tä)
     const DRIVERS_2026 = [
-      { pos: 1, code: 'ANT', name: 'Kimi Antonelli', teamId: 'mercedes', team: 'Mercedes', pts: 442, wins: 10, podiums: 15, poles: 6, dnf: 1, starts: 23, qualH2H: 13, raceH2H: 14, roundPts: [18,29,25,28,31,25,0,15,8,25,15,23,25,25,10,18,20,25,15,10,12,25,15] },
-      { pos: 2, code: 'VER', name: 'Max Verstappen', teamId: 'red_bull', team: 'Red Bull Racing', pts: 341, wins: 5, podiums: 11, poles: 3, dnf: 3, starts: 23, qualH2H: 19, raceH2H: 18, roundPts: [8,0,4,14,17,0,12,18,3,15,18,3,15,18,18,25,33,15,25,18,25,12,25] },
-      { pos: 3, code: 'RUS', name: 'George Russell', teamId: 'mercedes', team: 'Mercedes', pts: 294, wins: 3, podiums: 9, poles: 6, dnf: 3, starts: 23, qualH2H: 10, raceH2H: 9, roundPts: [25,26,12,17,8,0,18,25,23,0,6,23,18,10,25,0,2,4,8,12,2,18,12] },
-      { pos: 4, code: 'NOR', name: 'Lando Norris', teamId: 'mclaren', team: 'McLaren', pts: 284, wins: 3, podiums: 6, poles: 3, dnf: 3, starts: 22, qualH2H: 15, raceH2H: 14, roundPts: [10,5,10,26,7,0,15,6,18,6,25,31,12,15,0,2,13,10,10,25,18,10,10] },
-      { pos: 5, code: 'HAM', name: 'Lewis Hamilton', teamId: 'ferrari', team: 'Ferrari', pts: 283, wins: 1, podiums: 6, poles: 1, dnf: 1, starts: 23, qualH2H: 11, raceH2H: 12, roundPts: [12,21,8,10,21,18,25,10,22,12,10,14,8,0,8,15,15,12,18,2,6,8,8] },
-      { pos: 6, code: 'LEC', name: 'Charles Leclerc', teamId: 'ferrari', team: 'Ferrari', pts: 262, wins: 1, podiums: 6, poles: 3, dnf: 2, starts: 23, qualH2H: 12, raceH2H: 11, roundPts: [15,19,15,10,16,0,0,4,29,18,12,17,0,12,12,12,24,18,12,4,1,6,6] },
-      { pos: 7, code: 'PIA', name: 'Oscar Piastri', teamId: 'mclaren', team: 'McLaren', pts: 200, wins: 0, podiums: 5, poles: 0, dnf: 1, starts: 21, qualH2H: 8, raceH2H: 9, roundPts: [0,3,18,22,5,12,10,12,2,10,0,12,10,4,0,8,10,6,0,8,15,15,18] },
-      { pos: 8, code: 'HAD', name: 'Isack Hadjar', teamId: 'red_bull', team: 'Red Bull Racing', pts: 130, wins: 0, podiums: 3, poles: 1, dnf: 3, starts: 20, qualH2H: 4, raceH2H: 5, roundPts: [0,4,0,0,10,15,8,8,10,8,8,0,0,0,15,10,1,8,2,15,0,4,4] },
-      { pos: 9, code: 'LAW', name: 'Liam Lawson', teamId: 'racing_bulls', team: 'Racing Bulls', pts: 91, wins: 0, podiums: 0, poles: 0, dnf: 2, starts: 23, qualH2H: 14, raceH2H: 15, roundPts: [0,8,2,0,6,10,4,2,9,0,4,6,0,8,0,6,10,2,6,6,0,2,0] },
-      { pos: 10, code: 'GAS', name: 'Pierre Gasly', teamId: 'alpine', team: 'Alpine', pts: 54, wins: 0, podiums: 0, poles: 1, dnf: 2, starts: 23, qualH2H: 15, raceH2H: 14, roundPts: [1,8,6,1,4,6,6,0,1,0,0,2,6,0,0,0,0,1,0,0,10,0,2] },
-      { pos: 11, code: 'LIN', name: 'Arvid Lindblad', teamId: 'racing_bulls', team: 'Racing Bulls', pts: 38, wins: 0, podiums: 0, poles: 0, dnf: 4, starts: 22, qualH2H: 9, raceH2H: 8, roundPts: [4,0,0,0,1,8,2,1,6,2,1,0,4,2,6,1,0,0,0,0,0,0,0] },
-      { pos: 12, code: 'COL', name: 'Franco Colapinto', teamId: 'alpine', team: 'Alpine', pts: 35, wins: 0, podiums: 0, poles: 0, dnf: 3, starts: 23, qualH2H: 8, raceH2H: 9, roundPts: [0,1,0,6,8,0,1,0,2,1,0,0,2,6,0,0,0,0,0,0,8,0,0] },
-      { pos: 13, code: 'BEA', name: 'Oliver Bearman', teamId: 'haas', team: 'Haas F1 Team', pts: 24, wins: 0, podiums: 0, poles: 0, dnf: 5, starts: 23, qualH2H: 14, raceH2H: 13, roundPts: [6,11,0,0,1,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,4] },
-      { pos: 14, code: 'BOR', name: 'Gabriel Bortoleto', teamId: 'audi', team: 'Audi', pts: 15, wins: 0, podiums: 0, poles: 0, dnf: 3, starts: 22, qualH2H: 12, raceH2H: 11, roundPts: [2,0,0,0,0,0,0,0,4,4,0,0,0,0,0,0,0,0,4,0,0,1,0] },
-      { pos: 15, code: 'HUL', name: 'Nico Hülkenberg', teamId: 'audi', team: 'Audi', pts: 14, wins: 0, podiums: 0, poles: 0, dnf: 3, starts: 22, qualH2H: 11, raceH2H: 12, roundPts: [0,0,0,0,0,0,0,0,0,0,2,4,0,1,0,0,4,0,0,1,0,0,2] },
-      { pos: 16, code: 'SAI', name: 'Carlos Sainz Jr.', teamId: 'williams', team: 'Williams', pts: 11, wins: 0, podiums: 0, poles: 0, dnf: 3, starts: 23, qualH2H: 15, raceH2H: 14, roundPts: [0,2,0,2,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,4,0,0] },
-      { pos: 17, code: 'OCO', name: 'Esteban Ocon', teamId: 'haas', team: 'Haas F1 Team', pts: 7, wins: 0, podiums: 0, poles: 0, dnf: 1, starts: 18, qualH2H: 7, raceH2H: 8, roundPts: [0,0,1,0,0,2,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0] },
-      { pos: 18, code: 'ALO', name: 'Fernando Alonso', teamId: 'aston_martin', team: 'Aston Martin', pts: 7, wins: 0, podiums: 0, poles: 0, dnf: 7, starts: 23, qualH2H: 16, raceH2H: 15, roundPts: [0,0,0,0,0,1,0,0,0,0,0,2,0,0,0,4,0,0,0,0,0,0,0] },
-      { pos: 19, code: 'ALB', name: 'Alexander Albon', teamId: 'williams', team: 'Williams', pts: 5, wins: 0, podiums: 0, poles: 0, dnf: 4, starts: 21, qualH2H: 8, raceH2H: 9, roundPts: [0,0,0,1,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] },
-      { pos: 20, code: 'TSU', name: 'Yūki Tsunoda', teamId: 'racing_bulls', team: 'Racing Bulls', pts: 1, wins: 0, podiums: 0, poles: 0, dnf: 0, starts: 3, qualH2H: 2, raceH2H: 2, roundPts: [0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0] },
-      { pos: 21, code: 'HIR', name: 'Ryō Hirakawa', teamId: 'haas', team: 'Haas F1 Team', pts: 1, wins: 0, podiums: 0, poles: 0, dnf: 0, starts: 1, qualH2H: 0, raceH2H: 1, roundPts: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0] },
-      { pos: 22, code: 'STR', name: 'Lance Stroll', teamId: 'aston_martin', team: 'Aston Martin', pts: 0, wins: 0, podiums: 0, poles: 0, dnf: 8, starts: 23, qualH2H: 7, raceH2H: 8, roundPts: Array(23).fill(0) },
-      { pos: 23, code: 'BOT', name: 'Valtteri Bottas', teamId: 'cadillac', team: 'Cadillac', pts: 0, wins: 0, podiums: 0, poles: 0, dnf: 6, starts: 22, qualH2H: 14, raceH2H: 12, roundPts: Array(23).fill(0) },
-      { pos: 24, code: 'PER', name: 'Sergio Pérez', teamId: 'cadillac', team: 'Cadillac', pts: 0, wins: 0, podiums: 0, poles: 0, dnf: 4, starts: 23, qualH2H: 9, raceH2H: 11, roundPts: Array(23).fill(0) },
-      { pos: 25, code: 'CAM', name: 'Rafael Câmara', teamId: 'haas', team: 'Haas F1 Team', pts: 0, wins: 0, podiums: 0, poles: 0, dnf: 0, starts: 3, qualH2H: 1, raceH2H: 1, roundPts: Array(23).fill(0) }
+      {
+        pos: 1, num: 12, code: 'ANT', name: 'Andrea Kimi Antonelli', shortName: 'Kimi Antonelli',
+        nationality: 'Italia', dob: '25.08.2006', debut: 2025,
+        teamId: 'mercedes', team: 'Mercedes', pts: 442, wins: 10, podiums: 15, poles: 6, fastestLaps: 7, dnf: 1, starts: 23,
+        bestFinish: '1. (x10)', bestQual: '1. (x6)', avgFinish: '2.9', avgGrid: '2.8',
+        career: { titles: 1, starts: 47, wins: 10, podiums: 18, poles: 6, pts: 592 },
+        qualH2H: 13, raceH2H: 14,
+        roundPts: [18,29,25,28,31,25,0,15,8,25,15,23,25,25,10,18,20,25,15,10,12,25,15],
+        roundPos: ['2.','1.','1.','1.','1.','1.','Kesk.','3.','6.','1.','3.','2.','1.','1.','5.','2.','2.','1.','3.','5.','4.','1.','3.'],
+        roundGrid: ['2.','1.','1.','1.','2.','1.','4.','2.','1.','1.','4.','2.','2.','3.','6.','3.','2.','1.','4.','5.','3.','2.','3.']
+      },
+      {
+        pos: 2, num: 3, code: 'VER', name: 'Max Verstappen', shortName: 'Max Verstappen',
+        nationality: 'Alankomaat', dob: '30.09.1997', debut: 2015,
+        teamId: 'red_bull', team: 'Red Bull Racing', pts: 341, wins: 5, podiums: 11, poles: 3, fastestLaps: 4, dnf: 3, starts: 23,
+        bestFinish: '1. (x5)', bestQual: '1. (x3)', avgFinish: '4.1', avgGrid: '3.9',
+        career: { titles: 4, starts: 232, wins: 68, podiums: 123, poles: 43, pts: 3364.5 },
+        qualH2H: 19, raceH2H: 18,
+        roundPts: [8,0,4,14,17,0,12,18,3,15,18,3,15,18,18,25,33,15,25,18,25,12,25],
+        roundGrid: ['5.','4.','7.','3.','3.','5.','5.','3.','8.','3.','3.','7.','4.','2.','2.','1.','1.','3.','2.','2.','1.','4.','2.'],
+        roundPos: ['6.','Kesk.','8.','4.','3.','Kesk.','4.','2.','9.','3.','2.','9.','3.','2.','2.','1.','1.','3.','1.','2.','1.','4.','1.']
+      },
+      {
+        pos: 3, num: 63, code: 'RUS', name: 'George Russell', shortName: 'George Russell',
+        nationality: 'Iso-Britannia', dob: '15.02.1998', debut: 2019,
+        teamId: 'mercedes', team: 'Mercedes', pts: 294, wins: 3, podiums: 9, poles: 6, fastestLaps: 3, dnf: 3, starts: 23,
+        bestFinish: '1. (x3)', bestQual: '1. (x6)', avgFinish: '4.8', avgGrid: '3.4',
+        career: { titles: 0, starts: 151, wins: 6, podiums: 24, poles: 11, pts: 1008 },
+        qualH2H: 10, raceH2H: 9,
+        roundPts: [25,26,12,17,8,0,18,25,23,0,6,23,18,10,25,0,2,4,8,12,2,18,12],
+        roundGrid: ['1.','2.','3.','2.','1.','3.','1.','1.','2.','2.','6.','3.','3.','4.','1.','5.','8.','7.','6.','4.','9.','1.','4.'],
+        roundPos: ['1.','2.','4.','3.','6.','Kesk.','2.','1.','2.','Kesk.','7.','2.','2.','5.','1.','Kesk.','9.','8.','6.','4.','9.','2.','4.']
+      },
+      {
+        pos: 4, num: 1, code: 'NOR', name: 'Lando Norris', shortName: 'Lando Norris',
+        nationality: 'Iso-Britannia', dob: '13.11.1999', debut: 2019,
+        teamId: 'mclaren', team: 'McLaren', pts: 284, wins: 3, podiums: 6, poles: 3, fastestLaps: 4, dnf: 3, starts: 22,
+        bestFinish: '1. (x3)', bestQual: '1. (x3)', avgFinish: '4.9', avgGrid: '4.2',
+        career: { titles: 1, starts: 150, wins: 7, podiums: 32, poles: 12, pts: 1291 },
+        qualH2H: 15, raceH2H: 14,
+        roundPts: [10,5,10,26,7,0,15,6,18,6,25,31,12,15,0,2,13,10,10,25,18,10,10],
+        roundGrid: ['4.','6.','5.','4.','6.','4.','3.','6.','3.','5.','1.','1.','5.','1.','7.','8.','4.','5.','5.','1.','2.','5.','5.'],
+        roundPos: ['5.','8.','5.','2.','7.','Kesk.','3.','7.','3.','7.','1.','1.','4.','3.','Kesk.','9.','4.','5.','5.','1.','2.','5.','5.']
+      },
+      {
+        pos: 5, num: 44, code: 'HAM', name: 'Lewis Hamilton', shortName: 'Lewis Hamilton',
+        nationality: 'Iso-Britannia', dob: '07.01.1985', debut: 2007,
+        teamId: 'ferrari', team: 'Ferrari', pts: 283, wins: 1, podiums: 6, poles: 1, fastestLaps: 2, dnf: 1, starts: 23,
+        bestFinish: '1. (x1)', bestQual: '1. (x1)', avgFinish: '4.8', avgGrid: '5.1',
+        career: { titles: 7, starts: 379, wins: 106, podiums: 208, poles: 105, pts: 5145.5 },
+        qualH2H: 11, raceH2H: 12,
+        roundPts: [12,21,8,10,21,18,25,10,22,12,10,14,8,0,8,15,15,12,18,2,6,8,8],
+        roundGrid: ['6.','3.','6.','6.','4.','2.','2.','5.','4.','4.','5.','4.','6.','9.','5.','4.','3.','4.','1.','8.','7.','6.','6.'],
+        roundPos: ['4.','3.','6.','5.','2.','2.','1.','5.','4.','4.','5.','4.','6.','11.','6.','3.','3.','4.','2.','9.','7.','6.','6.']
+      },
+      {
+        pos: 6, num: 16, code: 'LEC', name: 'Charles Leclerc', shortName: 'Charles Leclerc',
+        nationality: 'Monaco', dob: '16.10.1997', debut: 2018,
+        teamId: 'ferrari', team: 'Ferrari', pts: 262, wins: 1, podiums: 6, poles: 3, fastestLaps: 2, dnf: 2, starts: 23,
+        bestFinish: '1. (x1)', bestQual: '1. (x3)', avgFinish: '5.2', avgGrid: '4.6',
+        career: { titles: 0, starts: 170, wins: 9, podiums: 49, poles: 29, pts: 1692 },
+        qualH2H: 12, raceH2H: 11,
+        roundPts: [15,19,15,10,16,0,0,4,29,18,12,17,0,12,12,12,24,18,12,4,1,6,6],
+        roundGrid: ['3.','5.','2.','5.','5.','6.','6.','7.','5.','6.','2.','5.','7.','5.','4.','2.','5.','2.','3.','7.','10.','7.','7.'],
+        roundPos: ['3.','4.','3.','6.','4.','Kesk.','Kesk.','8.','1.','2.','4.','3.','12.','4.','4.','4.','2.','2.','4.','8.','10.','7.','7.']
+      },
+      {
+        pos: 7, num: 81, code: 'PIA', name: 'Oscar Piastri', shortName: 'Oscar Piastri',
+        nationality: 'Australia', dob: '06.04.2001', debut: 2023,
+        teamId: 'mclaren', team: 'McLaren', pts: 200, wins: 0, podiums: 5, poles: 0, fastestLaps: 1, dnf: 1, starts: 21,
+        bestFinish: '2. (x3)', bestQual: '2. (x2)', avgFinish: '5.9', avgGrid: '5.8',
+        career: { titles: 0, starts: 67, wins: 2, podiums: 15, poles: 0, pts: 589 },
+        qualH2H: 8, raceH2H: 9,
+        roundPts: [0,3,18,22,5,12,10,12,2,10,0,12,10,4,0,8,10,6,0,8,15,15,18],
+        roundGrid: ['DNS','8.','4.','7.','8.','7.','7.','4.','9.','7.','DNS','6.','8.','8.','9.','6.','6.','8.','9.','6.','4.','3.','8.'],
+        roundPos: ['DNS','9.','2.','2.','8.','4.','5.','4.','9.','5.','DNS','5.','5.','8.','Kesk.','6.','5.','7.','11.','6.','3.','3.','2.']
+      },
+      {
+        pos: 8, num: 6, code: 'HAD', name: 'Isack Hadjar', shortName: 'Isack Hadjar',
+        nationality: 'Ranska', dob: '28.09.2004', debut: 2025,
+        teamId: 'red_bull', team: 'Red Bull Racing', pts: 130, wins: 0, podiums: 3, poles: 1, fastestLaps: 0, dnf: 3, starts: 20,
+        bestFinish: '3. (x3)', bestQual: '1. (x1)', avgFinish: '7.4', avgGrid: '7.1',
+        career: { titles: 0, starts: 44, wins: 0, podiums: 3, poles: 1, pts: 152 },
+        qualH2H: 4, raceH2H: 5,
+        roundPts: [0,4,0,0,10,15,8,8,10,8,8,0,0,0,15,10,1,8,2,15,0,4,4],
+        roundGrid: ['11.','7.','10.','12.','7.','8.','8.','8.','7.','8.','7.','11.','13.','12.','3.','7.','9.','6.','8.','3.','11.','8.','1.'],
+        roundPos: ['Kesk.','8.','11.','12.','5.','3.','6.','6.','5.','6.','6.','Kesk.','14.','Kesk.','3.','5.','10.','6.','9.','3.','12.','8.','8.']
+      },
+      {
+        pos: 9, num: 30, code: 'LAW', name: 'Liam Lawson', shortName: 'Liam Lawson',
+        nationality: 'Uusi-Seelanti', dob: '11.02.2002', debut: 2023,
+        teamId: 'racing_bulls', team: 'Racing Bulls', pts: 91, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 2, starts: 23,
+        bestFinish: '5. (x2)', bestQual: '6. (x3)', avgFinish: '8.8', avgGrid: '8.9',
+        career: { titles: 0, starts: 58, wins: 0, podiums: 0, poles: 0, pts: 121 },
+        qualH2H: 14, raceH2H: 15,
+        roundPts: [0,8,2,0,6,10,4,2,9,0,4,6,0,8,0,6,10,2,6,6,0,2,0],
+        roundGrid: ['12.','9.','9.','11.','9.','9.','9.','10.','6.','11.','9.','8.','11.','6.','12.','9.','7.','9.','7.','9.','12.','9.','11.'],
+        roundPos: ['11.','6.','9.','11.','7.','5.','8.','9.','6.','Kesk.','8.','7.','11.','6.','11.','7.','5.','9.','7.','7.','11.','9.','11.']
+      },
+      {
+        pos: 10, num: 10, code: 'GAS', name: 'Pierre Gasly', shortName: 'Pierre Gasly',
+        nationality: 'Ranska', dob: '07.02.1996', debut: 2017,
+        teamId: 'alpine', team: 'Alpine', pts: 54, wins: 0, podiums: 0, poles: 1, fastestLaps: 0, dnf: 2, starts: 23,
+        bestFinish: '5. (x1)', bestQual: '1. (x1)', avgFinish: '10.6', avgGrid: '10.1',
+        career: { titles: 0, starts: 200, wins: 1, podiums: 5, poles: 1, pts: 490 },
+        qualH2H: 15, raceH2H: 14,
+        roundPts: [1,8,6,1,4,6,6,0,1,0,0,2,6,0,0,0,0,1,0,0,10,0,2],
+        roundGrid: ['10.','10.','8.','10.','10.','10.','10.','12.','10.','12.','11.','9.','1.','10.','11.','11.','12.','10.','12.','11.','6.','11.','9.'],
+        roundPos: ['10.','6.','7.','10.','8.','7.','7.','12.','10.','Kesk.','11.','9.','7.','12.','12.','11.','13.','10.','12.','11.','5.','12.','9.']
+      },
+      {
+        pos: 11, num: 36, code: 'LIN', name: 'Arvid Lindblad', shortName: 'Arvid Lindblad',
+        nationality: 'Iso-Britannia', dob: '08.08.2007', debut: 2026,
+        teamId: 'racing_bulls', team: 'Racing Bulls', pts: 38, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 4, starts: 22,
+        bestFinish: '6. (x2)', bestQual: '7. (x2)', avgFinish: '11.4', avgGrid: '11.2',
+        career: { titles: 0, starts: 22, wins: 0, podiums: 0, poles: 0, pts: 38 },
+        qualH2H: 9, raceH2H: 8,
+        roundPts: [4,0,0,0,1,8,2,1,6,2,1,0,4,2,6,1,0,0,0,0,0,0,0],
+        roundGrid: ['8.','12.','12.','13.','11.','11.','11.','11.','11.','9.','10.','12.','9.','11.','8.','10.','11.','12.','13.','12.','14.','13.','12.'],
+        roundPos: ['8.','12.','12.','13.','10.','6.','9.','10.','7.','9.','10.','Kesk.','8.','9.','7.','10.','12.','12.','13.','12.','Kesk.','13.','12.']
+      },
+      {
+        pos: 12, num: 43, code: 'COL', name: 'Franco Colapinto', shortName: 'Franco Colapinto',
+        nationality: 'Argentiina', dob: '27.05.2003', debut: 2024,
+        teamId: 'alpine', team: 'Alpine', pts: 35, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 3, starts: 23,
+        bestFinish: '6. (x3)', bestQual: '8. (x2)', avgFinish: '11.8', avgGrid: '12.1',
+        career: { titles: 0, starts: 48, wins: 0, podiums: 0, poles: 0, pts: 40 },
+        qualH2H: 8, raceH2H: 9,
+        roundPts: [0,1,0,6,8,0,1,0,2,1,0,0,2,6,0,0,0,0,0,0,8,0,0],
+        roundGrid: ['13.','11.','13.','9.','12.','13.','12.','13.','12.','10.','12.','13.','10.','7.','13.','13.','14.','13.','14.','13.','8.','12.','13.'],
+        roundPos: ['13.','10.','13.','7.','6.','Kesk.','10.','13.','9.','10.','12.','13.','9.','7.','13.','13.','14.','13.','14.','13.','6.','11.','13.']
+      },
+      {
+        pos: 13, num: 87, code: 'BEA', name: 'Oliver Bearman', shortName: 'Oliver Bearman',
+        nationality: 'Iso-Britannia', dob: '08.05.2005', debut: 2024,
+        teamId: 'haas', team: 'Haas F1 Team', pts: 24, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 5, starts: 23,
+        bestFinish: '5. (x1)', bestQual: '8. (x1)', avgFinish: '12.5', avgGrid: '12.4',
+        career: { titles: 0, starts: 50, wins: 0, podiums: 0, poles: 0, pts: 43 },
+        qualH2H: 14, raceH2H: 13,
+        roundPts: [6,11,0,0,1,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,4],
+        roundGrid: ['9.','8.','14.','14.','13.','14.','13.','14.','13.','13.','13.','14.','14.','13.','14.','12.','10.','14.','15.','14.','13.','14.','10.'],
+        roundPos: ['7.','5.','14.','14.','10.','Kesk.','13.','14.','13.','13.','13.','14.','Kesk.','13.','14.','12.','9.','14.','15.','14.','13.','14.','8.']
+      },
+      {
+        pos: 14, num: 5, code: 'BOR', name: 'Gabriel Bortoleto', shortName: 'Gabriel Bortoleto',
+        nationality: 'Brasilia', dob: '14.10.2004', debut: 2025,
+        teamId: 'audi', team: 'Audi', pts: 15, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 3, starts: 22,
+        bestFinish: '8. (x3)', bestQual: '9. (x2)', avgFinish: '13.2', avgGrid: '13.5',
+        career: { titles: 0, starts: 46, wins: 0, podiums: 0, poles: 0, pts: 24 },
+        qualH2H: 12, raceH2H: 11,
+        roundPts: [2,0,0,0,0,0,0,0,4,4,0,0,0,0,0,0,0,0,4,0,0,1,0],
+        roundGrid: ['14.','14.','15.','15.','15.','15.','14.','15.','14.','14.','14.','15.','15.','14.','15.','14.','15.','15.','10.','15.','15.','10.','14.'],
+        roundPos: ['9.','14.','15.','15.','15.','14.','14.','15.','8.','8.','14.','15.','15.','14.','15.','14.','15.','15.','8.','15.','15.','10.','14.']
+      },
+      {
+        pos: 15, num: 27, code: 'HUL', name: 'Nico Hülkenberg', shortName: 'Nico Hülkenberg',
+        nationality: 'Saksa', dob: '19.08.1987', debut: 2010,
+        teamId: 'audi', team: 'Audi', pts: 14, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 3, starts: 22,
+        bestFinish: '8. (x2)', bestQual: '10. (x2)', avgFinish: '13.4', avgGrid: '13.3',
+        career: { titles: 0, starts: 251, wins: 0, podiums: 0, poles: 1, pts: 604 },
+        qualH2H: 11, raceH2H: 12,
+        roundPts: [0,0,0,0,0,0,0,0,0,0,2,4,0,1,0,0,4,0,0,1,0,0,2],
+        roundGrid: ['15.','13.','16.','16.','14.','12.','15.','16.','15.','15.','15.','10.','12.','15.','10.','15.','13.','11.','11.','10.','16.','15.','15.'],
+        roundPos: ['12.','13.','16.','16.','14.','12.','15.','16.','15.','15.','9.','8.','13.','10.','16.','15.','8.','11.','16.','10.','16.','15.','9.']
+      },
+      {
+        pos: 16, num: 55, code: 'SAI', name: 'Carlos Sainz Jr.', shortName: 'Carlos Sainz Jr.',
+        nationality: 'Espanja', dob: '01.09.1994', debut: 2015,
+        teamId: 'williams', team: 'Williams', pts: 11, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 3, starts: 23,
+        bestFinish: '8. (x1)', bestQual: '10. (x1)', avgFinish: '13.9', avgGrid: '13.8',
+        career: { titles: 0, starts: 231, wins: 4, podiums: 27, poles: 6, pts: 1312.5 },
+        qualH2H: 15, raceH2H: 14,
+        roundPts: [0,2,0,2,2,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,4,0,0],
+        roundGrid: ['16.','15.','11.','17.','16.','16.','16.','17.','16.','16.','16.','16.','16.','16.','16.','16.','16.','16.','16.','16.','10.','16.','16.'],
+        roundPos: ['14.','9.','11.','9.','9.','13.','16.','17.','16.','14.','15.','16.','16.','15.','10.','16.','16.','16.','17.','16.','8.','16.','15.']
+      },
+      {
+        pos: 17, num: 31, code: 'OCO', name: 'Esteban Ocon', shortName: 'Esteban Ocon',
+        nationality: 'Ranska', dob: '17.09.1996', debut: 2016,
+        teamId: 'haas', team: 'Haas F1 Team', pts: 7, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 1, starts: 18,
+        bestFinish: '8. (x1)', bestQual: '12. (x1)', avgFinish: '14.5', avgGrid: '14.7',
+        career: { titles: 0, starts: 174, wins: 1, podiums: 4, poles: 0, pts: 472 },
+        qualH2H: 7, raceH2H: 8,
+        roundPts: [0,0,1,0,0,2,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0],
+        roundGrid: ['17.','16.','17.','18.','17.','17.','17.','18.','17.','17.','17.','17.','17.','17.','17.','17.','17.','17.','DNS','17.','17.','17.','17.'],
+        roundPos: ['15.','15.','10.','17.','16.','9.','17.','18.','17.','16.','16.','17.','17.','16.','8.','17.','17.','17.','DNS','17.','17.','17.','16.']
+      },
+      {
+        pos: 18, num: 14, code: 'ALO', name: 'Fernando Alonso', shortName: 'Fernando Alonso',
+        nationality: 'Espanja', dob: '29.07.1981', debut: 2001,
+        teamId: 'aston_martin', team: 'Aston Martin', pts: 7, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 7, starts: 23,
+        bestFinish: '8. (x1)', bestQual: '11. (x2)', avgFinish: '14.6', avgGrid: '14.2',
+        career: { titles: 2, starts: 426, wins: 32, podiums: 106, poles: 22, pts: 2364 },
+        qualH2H: 16, raceH2H: 15,
+        roundPts: [0,0,0,0,0,1,0,0,0,0,0,2,0,0,0,4,0,0,0,0,0,0,0],
+        roundGrid: ['18.','17.','18.','19.','18.','18.','18.','19.','18.','18.','18.','18.','18.','18.','18.','18.','18.','18.','18.','18.','18.','18.','18.'],
+        roundPos: ['16.','16.','17.','Kesk.','17.','10.','18.','Kesk.','18.','17.','17.','9.','18.','17.','17.','8.','18.','18.','Kesk.','18.','18.','18.','17.']
+      },
+      {
+        pos: 19, num: 23, code: 'ALB', name: 'Alexander Albon', shortName: 'Alexander Albon',
+        nationality: 'Thaimaa', dob: '23.03.1996', debut: 2019,
+        teamId: 'williams', team: 'Williams', pts: 5, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 4, starts: 21,
+        bestFinish: '8. (x1)', bestQual: '13. (x1)', avgFinish: '15.2', avgGrid: '15.4',
+        career: { titles: 0, starts: 127, wins: 0, podiums: 2, poles: 0, pts: 263 },
+        qualH2H: 8, raceH2H: 9,
+        roundPts: [0,0,0,1,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+        roundGrid: ['19.','18.','19.','20.','19.','19.','19.','20.','19.','19.','19.','19.','19.','19.','19.','19.','19.','19.','19.','19.','19.','19.','19.'],
+        roundPos: ['17.','17.','18.','10.','18.','8.','19.','19.','19.','18.','18.','18.','19.','18.','18.','18.','19.','19.','18.','19.','19.','19.','18.']
+      },
+      {
+        pos: 20, num: 22, code: 'TSU', name: 'Yūki Tsunoda', shortName: 'Yūki Tsunoda',
+        nationality: 'Japani', dob: '11.05.2000', debut: 2021,
+        teamId: 'racing_bulls', team: 'Racing Bulls', pts: 1, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 0, starts: 3,
+        bestFinish: '10. (x1)', bestQual: '11. (x1)', avgFinish: '11.3', avgGrid: '11.7',
+        career: { titles: 0, starts: 112, wins: 0, podiums: 0, poles: 0, pts: 109 },
+        qualH2H: 2, raceH2H: 2,
+        roundPts: [0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0],
+        roundGrid: ['—','—','—','—','—','—','—','—','—','—','—','—','11.','12.','12.','—','—','—','—','—','—','—','—'],
+        roundPos: ['—','—','—','—','—','—','—','—','—','—','—','—','10.','11.','13.','—','—','—','—','—','—','—','—']
+      },
+      {
+        pos: 21, num: 50, code: 'HIR', name: 'Ryō Hirakawa', shortName: 'Ryō Hirakawa',
+        nationality: 'Japani', dob: '07.03.1994', debut: 2026,
+        teamId: 'haas', team: 'Haas F1 Team', pts: 1, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 0, starts: 1,
+        bestFinish: '10. (x1)', bestQual: '14. (x1)', avgFinish: '10.0', avgGrid: '14.0',
+        career: { titles: 0, starts: 1, wins: 0, podiums: 0, poles: 0, pts: 1 },
+        qualH2H: 0, raceH2H: 1,
+        roundPts: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0],
+        roundGrid: ['—','—','—','—','—','—','—','—','—','—','—','—','—','—','—','—','—','—','14.','—','—','—','—'],
+        roundPos: ['—','—','—','—','—','—','—','—','—','—','—','—','—','—','—','—','—','—','10.','—','—','—','—']
+      },
+      {
+        pos: 22, num: 18, code: 'STR', name: 'Lance Stroll', shortName: 'Lance Stroll',
+        nationality: 'Kanada', dob: '29.10.1998', debut: 2017,
+        teamId: 'aston_martin', team: 'Aston Martin', pts: 0, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 8, starts: 23,
+        bestFinish: '11. (x2)', bestQual: '14. (x1)', avgFinish: '16.8', avgGrid: '17.2',
+        career: { titles: 0, starts: 191, wins: 0, podiums: 3, poles: 1, pts: 306 },
+        qualH2H: 7, raceH2H: 8,
+        roundPts: Array(23).fill(0),
+        roundGrid: Array(23).fill('19.'),
+        roundPos: ['18.','18.','19.','18.','19.','15.','20.','20.','20.','19.','19.','19.','20.','19.','19.','19.','20.','20.','19.','20.','20.','20.','19.']
+      },
+      {
+        pos: 23, num: 77, code: 'BOT', name: 'Valtteri Bottas', shortName: 'Valtteri Bottas',
+        nationality: 'Suomi', dob: '28.08.1989', debut: 2013,
+        teamId: 'cadillac', team: 'Cadillac', pts: 0, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 6, starts: 22,
+        bestFinish: '11. (x1)', bestQual: '13. (x1)', avgFinish: '16.5', avgGrid: '16.9',
+        career: { titles: 0, starts: 268, wins: 10, podiums: 67, poles: 20, pts: 1797 },
+        qualH2H: 14, raceH2H: 12,
+        roundPts: Array(23).fill(0),
+        roundGrid: Array(23).fill('20.'),
+        roundPos: ['19.','19.','20.','19.','20.','16.','21.','21.','21.','20.','20.','20.','21.','20.','20.','20.','21.','21.','20.','21.','21.','21.','20.']
+      },
+      {
+        pos: 24, num: 11, code: 'PER', name: 'Sergio Pérez', shortName: 'Sergio Pérez',
+        nationality: 'Meksiko', dob: '26.01.1990', debut: 2011,
+        teamId: 'cadillac', team: 'Cadillac', pts: 0, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 4, starts: 23,
+        bestFinish: '12. (x2)', bestQual: '15. (x1)', avgFinish: '17.1', avgGrid: '17.5',
+        career: { titles: 0, starts: 304, wins: 6, podiums: 39, poles: 3, pts: 1638 },
+        qualH2H: 9, raceH2H: 11,
+        roundPts: Array(23).fill(0),
+        roundGrid: Array(23).fill('21.'),
+        roundPos: ['20.','20.','21.','20.','21.','17.','22.','22.','22.','21.','21.','21.','22.','21.','21.','21.','22.','22.','21.','22.','22.','22.','21.']
+      },
+      {
+        pos: 25, num: 97, code: 'CAM', name: 'Rafael Câmara', shortName: 'Rafael Câmara',
+        nationality: 'Brasilia', dob: '05.05.2005', debut: 2026,
+        teamId: 'haas', team: 'Haas F1 Team', pts: 0, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 0, starts: 3,
+        bestFinish: '14. (x1)', bestQual: '16. (x1)', avgFinish: '15.3', avgGrid: '16.7',
+        career: { titles: 0, starts: 3, wins: 0, podiums: 0, poles: 0, pts: 0 },
+        qualH2H: 1, raceH2H: 1,
+        roundPts: Array(23).fill(0),
+        roundGrid: ['—','—','—','—','—','—','—','—','—','—','—','—','—','—','—','—','16.','17.','—','17.','—','—','—'],
+        roundPos: ['—','—','—','—','—','—','—','—','—','—','—','—','—','—','—','—','14.','16.','—','16.','—','—','—']
+      }
     ];
 
-    // Viralliset valmistajien MM-pisteet 2026 (Lähde: Formula1.com)
     const CONSTRUCTORS_2026 = [
       { pos: 1, teamId: 'mercedes', name: 'Mercedes', drivers: 'Antonelli / Russell', pts: 736, wins: 13, podiums: 24 },
       { pos: 2, teamId: 'ferrari', name: 'Ferrari', drivers: 'Hamilton / Leclerc', pts: 545, wins: 2, podiums: 12 },
@@ -354,40 +648,227 @@
       { pos: 11, teamId: 'cadillac', name: 'Cadillac', drivers: 'Bottas / Pérez', pts: 0, wins: 0, podiums: 0 }
     ];
 
-    // Viralliset kauden 2026 23 GP:n tulokset (Lähde: Formula1.com / Google Sports Data)
     const RACES_2026 = [
-      { r: 1, date: '08.03.', gp: 'Australian GP', circuit: 'Albert Park, Melbourne', winner: 'George Russell', teamId: 'mercedes', time: '1:23:06.801', pole: 'George Russell' },
-      { r: 2, date: '15.03.', gp: 'Kiinan GP', circuit: 'Shanghai', winner: 'Kimi Antonelli', teamId: 'mercedes', time: '1:33:15.607', pole: 'Kimi Antonelli' },
-      { r: 3, date: '29.03.', gp: 'Japanin GP', circuit: 'Suzuka', winner: 'Kimi Antonelli', teamId: 'mercedes', time: '1:28:03.403', pole: 'Kimi Antonelli' },
-      { r: 4, date: '03.05.', gp: 'Miamin GP', circuit: 'Miami Gardens', winner: 'Kimi Antonelli', teamId: 'mercedes', time: '1:33:19.273', pole: 'Kimi Antonelli' },
-      { r: 5, date: '24.05.', gp: 'Kanadan GP', circuit: 'Montreal', winner: 'Kimi Antonelli', teamId: 'mercedes', time: '1:28:15.758', pole: 'George Russell' },
-      { r: 6, date: '07.06.', gp: 'Monacon GP', circuit: 'Monte Carlo', winner: 'Kimi Antonelli', teamId: 'mercedes', time: '2:23:31.243', pole: 'Kimi Antonelli' },
-      { r: 7, date: '14.06.', gp: 'Katalonian GP', circuit: 'Barcelona-Catalunya', winner: 'Lewis Hamilton', teamId: 'ferrari', time: '1:32:28.105', pole: 'George Russell' },
-      { r: 8, date: '28.06.', gp: 'Itävallan GP', circuit: 'Red Bull Ring', winner: 'George Russell', teamId: 'mercedes', time: '1:26:37.979', pole: 'George Russell' },
-      { r: 9, date: '05.07.', gp: 'Britannian GP', circuit: 'Silverstone', winner: 'Charles Leclerc', teamId: 'ferrari', time: '1:27:11.335', pole: 'Kimi Antonelli' },
-      { r: 10, date: '19.07.', gp: 'Belgian GP', circuit: 'Spa-Francorchamps', winner: 'Kimi Antonelli', teamId: 'mercedes', time: '1:24:42.479', pole: 'Kimi Antonelli' },
-      { r: 11, date: '26.07.', gp: 'Unkarin GP', circuit: 'Hungaroring', winner: 'Lando Norris', teamId: 'mclaren', time: '1:39:56.180', pole: 'Lando Norris' },
-      { r: 12, date: '23.08.', gp: 'Hollannin GP', circuit: 'Zandvoort', winner: 'Lando Norris', teamId: 'mclaren', time: '2:04:44.859', pole: 'Lando Norris' },
-      { r: 13, date: '06.09.', gp: 'Italian GP', circuit: 'Monza', winner: 'Kimi Antonelli', teamId: 'mercedes', time: '1:51:15.281', pole: 'Pierre Gasly' },
-      { r: 14, date: '13.09.', gp: 'Espanjan GP', circuit: 'Madring, Madrid', winner: 'Kimi Antonelli', teamId: 'mercedes', time: '1:34:23.754', pole: 'Lando Norris' },
-      { r: 15, date: '26.09.', gp: 'Azerbaidžanin GP', circuit: 'Baku', winner: 'George Russell', teamId: 'mercedes', time: '1:38:02.143', pole: 'George Russell' },
-      { r: 16, date: '04.10.', gp: 'Bahrainin GP (Sepang)', circuit: 'Sepang', winner: 'Max Verstappen', teamId: 'red_bull', time: '1:47:14.808', pole: 'Max Verstappen' },
-      { r: 17, date: '11.10.', gp: 'Singaporen GP', circuit: 'Marina Bay', winner: 'Max Verstappen', teamId: 'red_bull', time: '1:42:00.785', pole: 'Max Verstappen' },
-      { r: 18, date: '25.10.', gp: 'Yhdysvaltain GP', circuit: 'Austin (COTA)', winner: 'Kimi Antonelli', teamId: 'mercedes', time: '1:35:16.650', pole: 'Kimi Antonelli' },
-      { r: 19, date: '01.11.', gp: 'Meksikon GP', circuit: 'Mexico City', winner: 'Max Verstappen', teamId: 'red_bull', time: '2:20:28.772', pole: 'Lewis Hamilton' },
-      { r: 20, date: '08.11.', gp: 'São Paulon GP', circuit: 'Interlagos', winner: 'Lando Norris', teamId: 'mclaren', time: '1:35:23.504', pole: 'Lando Norris' },
-      { r: 21, date: '22.11.', gp: 'Las Vegasin GP', circuit: 'Las Vegas Strip', winner: 'Max Verstappen', teamId: 'red_bull', time: '1:27:39.624', pole: 'Max Verstappen' },
-      { r: 22, date: '29.11.', gp: 'Qatarin GP', circuit: 'Lusail', winner: 'Kimi Antonelli', teamId: 'mercedes', time: '1:23:58.209', pole: 'George Russell' },
-      { r: 23, date: '06.12.', gp: 'Abu Dhabin GP', circuit: 'Yas Marina', winner: 'Max Verstappen', teamId: 'red_bull', time: '1:27:36.635', pole: 'Isack Hadjar' }
+      { r: 1, date: '08.03.', gp: 'Australian GP', circuit: 'Albert Park, Melbourne', winner: 'George Russell', winnerCode: 'RUS', teamId: 'mercedes', time: '1:23:06.801', pole: 'George Russell' },
+      { r: 2, date: '15.03.', gp: 'Kiinan GP', circuit: 'Shanghai', winner: 'Kimi Antonelli', winnerCode: 'ANT', teamId: 'mercedes', time: '1:33:15.607', pole: 'Kimi Antonelli' },
+      { r: 3, date: '29.03.', gp: 'Japanin GP', circuit: 'Suzuka', winner: 'Kimi Antonelli', winnerCode: 'ANT', teamId: 'mercedes', time: '1:28:03.403', pole: 'Kimi Antonelli' },
+      { r: 4, date: '03.05.', gp: 'Miamin GP', circuit: 'Miami Gardens', winner: 'Kimi Antonelli', winnerCode: 'ANT', teamId: 'mercedes', time: '1:33:19.273', pole: 'Kimi Antonelli' },
+      { r: 5, date: '24.05.', gp: 'Kanadan GP', circuit: 'Montreal', winner: 'Kimi Antonelli', winnerCode: 'ANT', teamId: 'mercedes', time: '1:28:15.758', pole: 'George Russell' },
+      { r: 6, date: '07.06.', gp: 'Monacon GP', circuit: 'Monte Carlo', winner: 'Kimi Antonelli', winnerCode: 'ANT', teamId: 'mercedes', time: '2:23:31.243', pole: 'Kimi Antonelli' },
+      { r: 7, date: '14.06.', gp: 'Katalonian GP', circuit: 'Barcelona-Catalunya', winner: 'Lewis Hamilton', winnerCode: 'HAM', teamId: 'ferrari', time: '1:32:28.105', pole: 'George Russell' },
+      { r: 8, date: '28.06.', gp: 'Itävallan GP', circuit: 'Red Bull Ring', winner: 'George Russell', winnerCode: 'RUS', teamId: 'mercedes', time: '1:26:37.979', pole: 'George Russell' },
+      { r: 9, date: '05.07.', gp: 'Britannian GP', circuit: 'Silverstone', winner: 'Charles Leclerc', winnerCode: 'LEC', teamId: 'ferrari', time: '1:27:11.335', pole: 'Kimi Antonelli' },
+      { r: 10, date: '19.07.', gp: 'Belgian GP', circuit: 'Spa-Francorchamps', winner: 'Kimi Antonelli', winnerCode: 'ANT', teamId: 'mercedes', time: '1:24:42.479', pole: 'Kimi Antonelli' },
+      { r: 11, date: '26.07.', gp: 'Unkarin GP', circuit: 'Hungaroring', winner: 'Lando Norris', winnerCode: 'NOR', teamId: 'mclaren', time: '1:39:56.180', pole: 'Lando Norris' },
+      { r: 12, date: '23.08.', gp: 'Hollannin GP', circuit: 'Zandvoort', winner: 'Lando Norris', winnerCode: 'NOR', teamId: 'mclaren', time: '2:04:44.859', pole: 'Lando Norris' },
+      { r: 13, date: '06.09.', gp: 'Italian GP', circuit: 'Monza', winner: 'Kimi Antonelli', winnerCode: 'ANT', teamId: 'mercedes', time: '1:51:15.281', pole: 'Pierre Gasly' },
+      { r: 14, date: '13.09.', gp: 'Espanjan GP', circuit: 'Madring, Madrid', winner: 'Kimi Antonelli', winnerCode: 'ANT', teamId: 'mercedes', time: '1:34:23.754', pole: 'Lando Norris' },
+      { r: 15, date: '26.09.', gp: 'Azerbaidžanin GP', circuit: 'Baku', winner: 'George Russell', winnerCode: 'RUS', teamId: 'mercedes', time: '1:38:02.143', pole: 'George Russell' },
+      { r: 16, date: '04.10.', gp: 'Bahrainin GP (Sepang)', circuit: 'Sepang', winner: 'Max Verstappen', winnerCode: 'VER', teamId: 'red_bull', time: '1:47:14.808', pole: 'Max Verstappen' },
+      { r: 17, date: '11.10.', gp: 'Singaporen GP', circuit: 'Marina Bay', winner: 'Max Verstappen', winnerCode: 'VER', teamId: 'red_bull', time: '1:42:00.785', pole: 'Max Verstappen' },
+      { r: 18, date: '25.10.', gp: 'Yhdysvaltain GP', circuit: 'Austin (COTA)', winner: 'Kimi Antonelli', winnerCode: 'ANT', teamId: 'mercedes', time: '1:35:16.650', pole: 'Kimi Antonelli' },
+      { r: 19, date: '01.11.', gp: 'Meksikon GP', circuit: 'Mexico City', winner: 'Max Verstappen', winnerCode: 'VER', teamId: 'red_bull', time: '2:20:28.772', pole: 'Lewis Hamilton' },
+      { r: 20, date: '08.11.', gp: 'São Paulon GP', circuit: 'Interlagos', winner: 'Lando Norris', winnerCode: 'NOR', teamId: 'mclaren', time: '1:35:23.504', pole: 'Lando Norris' },
+      { r: 21, date: '22.11.', gp: 'Las Vegasin GP', circuit: 'Las Vegas Strip', winner: 'Max Verstappen', winnerCode: 'VER', teamId: 'red_bull', time: '1:27:39.624', pole: 'Max Verstappen' },
+      { r: 22, date: '29.11.', gp: 'Qatarin GP', circuit: 'Lusail', winner: 'Kimi Antonelli', winnerCode: 'ANT', teamId: 'mercedes', time: '1:23:58.209', pole: 'George Russell' },
+      { r: 23, date: '06.12.', gp: 'Abu Dhabin GP', circuit: 'Yas Marina', winner: 'Max Verstappen', winnerCode: 'VER', teamId: 'red_bull', time: '1:27:36.635', pole: 'Isack Hadjar' }
     ];
 
-    // Lasketaan kumulatiivinen pistekehitys kierroskohtaisista pisteistä
+    // Lasketaan kumulatiivinen pistekehitys
     DRIVERS_2026.forEach(d => {
       let sum = 0;
       d.history = d.roundPts.map(p => {
         sum += p;
         return sum;
       });
+    });
+
+    function openDriverModal(code) {
+      const d = DRIVERS_2026.find(x => x.code === code);
+      if (!d) return;
+
+      const color = TEAM_COLORS[d.teamId] || '#e10600';
+      const teammate = DRIVERS_2026.find(x => x.teamId === d.teamId && x.code !== d.code);
+      const avgPts = (d.pts / Math.max(1, d.starts)).toFixed(2);
+      const podiumRate = Math.round((d.podiums / Math.max(1, d.starts)) * 100);
+      const pointsFinishes = d.roundPts.filter(p => p > 0).length;
+
+      document.getElementById('modal-team-accent').style.backgroundColor = color;
+      const numBox = document.getElementById('modal-car-number');
+      numBox.textContent = d.num;
+      numBox.style.color = color;
+      numBox.style.borderColor = `${color}55`;
+
+      const teamBadge = document.getElementById('modal-team-badge');
+      teamBadge.textContent = d.team;
+      teamBadge.style.color = color;
+      teamBadge.style.backgroundColor = `${color}1A`;
+
+      document.getElementById('modal-rank-badge').textContent = `MM-sija #${d.pos}`;
+      document.getElementById('modal-nationality').textContent = d.nationality;
+      document.getElementById('modal-driver-name').textContent = d.name;
+      document.getElementById('modal-bio-meta').textContent = `Syntynyt: ${d.dob} • F1-debyytti: ${d.debut} • Koodi: ${d.code}`;
+
+      // Pieni kuljettajakohtainen pistekehityskäyrä SVG:nä
+      const W = 740, H = 150, padL = 32, padR = 14, padT = 14, padB = 22;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxVal = Math.max(25, d.pts);
+      const ptsCoords = d.history.map((val, idx) => {
+        const x = padL + (idx / 22) * plotW;
+        const y = padT + plotH - (val / maxVal) * plotH;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      });
+
+      const miniChartSvg = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.1)"/>
+          <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
+          <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" fill="#9ca3af" font-size="9" font-family="monospace">${maxVal}</text>
+          <text x="${padL - 6}" y="${padT + plotH}" text-anchor="end" fill="#9ca3af" font-size="9" font-family="monospace">0</text>
+          <polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" points="${ptsCoords.join(' ')}"/>
+          ${d.history.map((val, idx) => {
+            const x = padL + (idx / 22) * plotW;
+            const y = padT + plotH - (val / maxVal) * plotH;
+            return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="#0b0d14" stroke="${color}" stroke-width="1.8">
+              <title>GP ${idx + 1} (${RACES_2026[idx].gp}): ${val} p. (+${d.roundPts[idx]} p.)</title>
+            </circle>`;
+          }).join('')}
+        </svg>
+      `;
+
+      // Kaikkien 23 GP:n tulostaulukko
+      const raceRows = RACES_2026.map((race, idx) => {
+        const posStr = d.roundPos[idx] || '—';
+        const gridStr = d.roundGrid[idx] || '—';
+        const rPts = d.roundPts[idx] || 0;
+        const cumPts = d.history[idx] || 0;
+
+        let posBadgeClass = 'text-gray-300';
+        if (posStr === '1.') posBadgeClass = 'text-yellow-400 font-black';
+        else if (posStr === '2.') posBadgeClass = 'text-gray-200 font-extrabold';
+        else if (posStr === '3.') posBadgeClass = 'text-amber-500 font-extrabold';
+        else if (posStr === 'Kesk.' || posStr === 'DNS') posBadgeClass = 'text-red-400 font-bold';
+
+        return `
+          <tr class="hover:bg-white/[0.03] border-b border-white/5 text-xs">
+            <td class="py-2 px-3 font-mono text-gray-400">R${String(race.r).padStart(2, '0')}</td>
+            <td class="py-2 px-3 font-semibold text-white">${race.gp} <span class="text-gray-500 font-normal hidden sm:inline">(${race.date})</span></td>
+            <td class="py-2 px-3 text-center font-mono text-gray-400">${gridStr}</td>
+            <td class="py-2 px-3 text-center font-mono ${posBadgeClass}">${posStr}</td>
+            <td class="py-2 px-3 text-right font-mono font-bold ${rPts > 0 ? 'text-emerald-400' : 'text-gray-500'}">${rPts > 0 ? '+' + rPts : '0'}</td>
+            <td class="py-2 px-3 text-right font-mono text-gray-300">${cumPts}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('modal-body').innerHTML = `
+        <!-- Kauden 2026 keskeiset tunnusluvut -->
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-400 mb-3">Kauden 2026 suoritustilastot</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
+            <div class="bg-white/[0.04] rounded-xl p-3 border border-white/10">
+              <div class="text-[10px] uppercase text-gray-400">MM-pisteet</div>
+              <div class="text-xl font-black f1-font text-white mt-0.5">${d.pts}</div>
+            </div>
+            <div class="bg-white/[0.04] rounded-xl p-3 border border-white/10">
+              <div class="text-[10px] uppercase text-gray-400">Voitot</div>
+              <div class="text-xl font-black f1-font text-white mt-0.5">${d.wins}</div>
+            </div>
+            <div class="bg-white/[0.04] rounded-xl p-3 border border-white/10">
+              <div class="text-[10px] uppercase text-gray-400">Podiumit</div>
+              <div class="text-xl font-black f1-font text-white mt-0.5">${d.podiums} <span class="text-xs text-gray-400 font-normal">(${podiumRate}%)</span></div>
+            </div>
+            <div class="bg-white/[0.04] rounded-xl p-3 border border-white/10">
+              <div class="text-[10px] uppercase text-gray-400">Paalupaikat</div>
+              <div class="text-xl font-black f1-font text-white mt-0.5">${d.poles}</div>
+            </div>
+            <div class="bg-white/[0.04] rounded-xl p-3 border border-white/10">
+              <div class="text-[10px] uppercase text-gray-400">Nopeimmat kierrokset</div>
+              <div class="text-xl font-black f1-font text-white mt-0.5">${d.fastestLaps}</div>
+            </div>
+            <div class="bg-white/[0.04] rounded-xl p-3 border border-white/10">
+              <div class="text-[10px] uppercase text-gray-400">Pisteet / GP</div>
+              <div class="text-xl font-black f1-font text-white mt-0.5">${avgPts}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lisäanalytiikka & Tallikaveri H2H -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white/[0.03] rounded-xl p-4 border border-white/10 space-y-2.5 text-xs">
+            <div class="font-extrabold uppercase tracking-wider text-gray-300">Kauden 2026 tarkempi analytiikka</div>
+            <div class="flex justify-between py-1 border-b border-white/5"><span class="text-gray-400">Osallistutut GP:t:</span><span class="font-bold text-white">${d.starts} / 23</span></div>
+            <div class="flex justify-between py-1 border-b border-white/5"><span class="text-gray-400">Pistesijoitukset:</span><span class="font-bold text-white">${pointsFinishes} kilpailua</span></div>
+            <div class="flex justify-between py-1 border-b border-white/5"><span class="text-gray-400">Keskimääräinen lähtöruutu / maaliintulo:</span><span class="font-bold text-white">${d.avgGrid} / ${d.avgFinish}</span></div>
+            <div class="flex justify-between py-1"><span class="text-gray-400">Keskeytykset (DNF):</span><span class="font-bold text-white">${d.dnf}</span></div>
+          </div>
+
+          <div class="bg-white/[0.03] rounded-xl p-4 border border-white/10 space-y-2.5 text-xs">
+            <div class="font-extrabold uppercase tracking-wider text-gray-300">F1-uratilastot yhteensä (2026 lopussa)</div>
+            <div class="flex justify-between py-1 border-b border-white/5"><span class="text-gray-400">Maailmanmestaruudet:</span><span class="font-bold text-yellow-400">${d.career.titles}</span></div>
+            <div class="flex justify-between py-1 border-b border-white/5"><span class="text-gray-400">GP-startit / Voitot:</span><span class="font-bold text-white">${d.career.starts} starttia / ${d.career.wins} voittoa</span></div>
+            <div class="flex justify-between py-1 border-b border-white/5"><span class="text-gray-400">Palkintopallisijat / Paalut:</span><span class="font-bold text-white">${d.career.podiums} podiumia / ${d.career.poles} paalua</span></div>
+            <div class="flex justify-between py-1"><span class="text-gray-400">Urapisteet yhteensä:</span><span class="font-bold text-white">${d.career.pts} pistettä</span></div>
+          </div>
+        </div>
+
+        ${teammate ? `
+        <div class="bg-white/[0.03] rounded-xl p-4 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div>
+            <span class="text-gray-400 uppercase font-bold block">Vertailu tallikaveriin (${teammate.name})</span>
+            <span class="text-gray-300">Pisteet: <strong class="text-white">${d.pts}</strong> vs. ${teammate.pts} • Aika-ajot: <strong class="text-white">${d.qualH2H}–${teammate.qualH2H}</strong> • Kilpailut: <strong class="text-white">${d.raceH2H}–${teammate.raceH2H}</strong></span>
+          </div>
+          <button onclick="openDriverModal('${teammate.code}')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold transition cursor-pointer shrink-0">
+            Avaa ${teammate.shortName} →
+          </button>
+        </div>
+        ` : ''}
+
+        <!-- Kumulatiivinen pistekehitys -->
+        <div class="bg-white/[0.03] rounded-xl p-4 border border-white/10">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-gray-300 mb-2">Kumulatiivinen pistekertymä kaudella 2026</div>
+          ${miniChartSvg}
+        </div>
+
+        <!-- Kaikki 23 osakilpailua -->
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-400 mb-2.5">Kauden 2026 osakilpailukohtaiset tulokset (23 GP:tä)</h4>
+          <div class="bg-white/[0.02] rounded-xl border border-white/10 overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-white/10 text-[10px] uppercase text-gray-400 bg-white/[0.02]">
+                    <th class="py-2 px-3">GP</th>
+                    <th class="py-2 px-3">Osakilpailu</th>
+                    <th class="py-2 px-3 text-center">Lähtö</th>
+                    <th class="py-2 px-3 text-center">Sija</th>
+                    <th class="py-2 px-3 text-right">Pisteet</th>
+                    <th class="py-2 px-3 text-right">Yht.</th>
+                  </tr>
+                </thead>
+                <tbody>${raceRows}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('driver-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDriverModal() {
+      const modal = document.getElementById('driver-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDriverModal();
     });
 
     function setView(viewName) {
@@ -423,7 +904,7 @@
       const leaderPts = DRIVERS_2026[0].pts;
 
       const filteredDrivers = DRIVERS_2026.filter(d =>
-        d.name.toLowerCase().includes(query) || d.team.toLowerCase().includes(query) || d.code.toLowerCase().includes(query)
+        d.name.toLowerCase().includes(query) || d.shortName.toLowerCase().includes(query) || d.team.toLowerCase().includes(query) || d.code.toLowerCase().includes(query)
       );
 
       document.getElementById('drivers-tbody').innerHTML = filteredDrivers.map(d => {
@@ -436,7 +917,7 @@
                            'bg-white/5 text-gray-400 border-white/10';
 
         return `
-          <tr class="hover:bg-white/[0.03] transition">
+          <tr onclick="openDriverModal('${d.code}')" class="hover:bg-white/[0.05] transition cursor-pointer group">
             <td class="py-3 px-4">
               <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-xs font-extrabold border ${badgeStyle}">${d.pos}</span>
             </td>
@@ -444,7 +925,10 @@
               <div class="flex items-center gap-3">
                 <span class="w-1 h-8 rounded-full" style="background-color:${color}"></span>
                 <div>
-                  <div class="font-bold text-white">${d.name} <span class="text-[10px] font-mono text-gray-400 ml-1">${d.code}</span></div>
+                  <div class="font-bold text-white group-hover:text-[#e10600] transition flex items-center gap-1.5">
+                    <span>${d.shortName}</span>
+                    <span class="text-[10px] font-mono text-gray-400">${d.code}</span>
+                  </div>
                   <div class="text-xs text-gray-400 md:hidden">${d.team}</div>
                 </div>
               </div>
@@ -499,11 +983,11 @@
       const legendEl = document.getElementById('chart-legend');
       legendEl.innerHTML = topDrivers.map(d => {
         const c = TEAM_COLORS[d.teamId];
-        return `<span class="inline-flex items-center gap-1.5 bg-white/5 px-2.5 py-1 rounded-md border border-white/10">
+        return `<button onclick="openDriverModal('${d.code}')" class="inline-flex items-center gap-1.5 bg-white/5 hover:bg-white/15 transition px-2.5 py-1 rounded-md border border-white/10 cursor-pointer">
           <span class="w-2.5 h-2.5 rounded-full" style="background:${c}"></span>
           <span class="font-bold text-gray-200">${d.code}</span>
           <span class="text-gray-400">(${d.pts})</span>
-        </span>`;
+        </button>`;
       }).join('');
 
       const W = 880, H = 350, padL = 44, padR = 24, padT = 20, padB = 34;
@@ -538,8 +1022,8 @@
         d.history.forEach((val, idx) => {
           const x = padL + (idx / 22) * plotW;
           const y = padT + plotH - (val / maxPts) * plotH;
-          linesSvg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="#0b0d14" stroke="${color}" stroke-width="2">
-            <title>${d.name} • GP ${idx + 1} (${RACES_2026[idx].gp}): ${val} p. (+${d.roundPts[idx]} p.)</title>
+          linesSvg += `<circle onclick="openDriverModal('${d.code}')" class="cursor-pointer" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="#0b0d14" stroke="${color}" stroke-width="2">
+            <title>${d.shortName} • GP ${idx + 1} (${RACES_2026[idx].gp}): ${val} p. (+${d.roundPts[idx]} p.)</title>
           </circle>`;
         });
       });
@@ -572,11 +1056,11 @@
 
             <div class="flex justify-between items-end mb-2">
               <div>
-                <div class="font-bold text-sm text-white">${d1.name}</div>
+                <button onclick="openDriverModal('${d1.code}')" class="font-bold text-sm text-white hover:text-[#e10600] transition cursor-pointer text-left">${d1.shortName}</button>
                 <div class="text-xs font-mono text-gray-400">${d1.pts} p. (${d1.pts + d2.pts === 0 ? 0 : pct1}%)</div>
               </div>
               <div class="text-right">
-                <div class="font-bold text-sm text-white">${d2.name}</div>
+                <button onclick="openDriverModal('${d2.code}')" class="font-bold text-sm text-white hover:text-[#e10600] transition cursor-pointer text-right">${d2.shortName}</button>
                 <div class="text-xs font-mono text-gray-400">${d2.pts} p. (${d1.pts + d2.pts === 0 ? 0 : pct2}%)</div>
               </div>
             </div>
@@ -604,7 +1088,7 @@
     function initCompareSelects() {
       const s1 = document.getElementById('compare-select-1');
       const s2 = document.getElementById('compare-select-2');
-      const options = DRIVERS_2026.map(d => `<option value="${d.code}">${d.pos}. ${d.name} (${d.team})</option>`).join('');
+      const options = DRIVERS_2026.map(d => `<option value="${d.code}">${d.pos}. ${d.shortName} (${d.team})</option>`).join('');
       s1.innerHTML = options;
       s2.innerHTML = options;
       s1.value = 'ANT';
@@ -633,12 +1117,12 @@
         <div class="flex justify-between items-center pb-5 mb-6 border-b border-white/10">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider" style="color:${c1}">${d1.team}</span>
-            <h4 class="text-xl sm:text-2xl font-black f1-font uppercase text-white">${d1.name}</h4>
+            <h4 onclick="openDriverModal('${d1.code}')" class="text-xl sm:text-2xl font-black f1-font uppercase text-white hover:text-[#e10600] transition cursor-pointer">${d1.shortName}</h4>
             <span class="text-xs text-gray-400">MM-sijoitus: #${d1.pos} • Startit: ${d1.starts}</span>
           </div>
           <div class="text-right">
             <span class="text-xs font-bold uppercase tracking-wider" style="color:${c2}">${d2.team}</span>
-            <h4 class="text-xl sm:text-2xl font-black f1-font uppercase text-white">${d2.name}</h4>
+            <h4 onclick="openDriverModal('${d2.code}')" class="text-xl sm:text-2xl font-black f1-font uppercase text-white hover:text-[#e10600] transition cursor-pointer">${d2.shortName}</h4>
             <span class="text-xs text-gray-400">MM-sijoitus: #${d2.pos} • Startit: ${d2.starts}</span>
           </div>
         </div>
@@ -680,7 +1164,7 @@
             </div>
             <div class="font-black f1-font uppercase text-base text-white mb-2">${race.gp}</div>
             <div class="flex items-center justify-between text-xs pt-2 border-t border-white/10">
-              <span class="text-gray-400">Voittaja: <strong class="text-white">${race.winner}</strong></span>
+              <span class="text-gray-400">Voittaja: <button onclick="openDriverModal('${race.winnerCode}')" class="font-bold text-white hover:text-[#e10600] transition cursor-pointer">${race.winner}</button></span>
               <span class="text-gray-400 font-mono">${race.time}</span>
             </div>
           </div>
@@ -693,7 +1177,7 @@
       icon.classList.add('spin-anim');
       setTimeout(() => {
         const now = new Date().toLocaleTimeString('fi-FI', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        document.getElementById('last-updated').textContent = `Synkronoitu klo ${now} • Kauden 2026 kaikki 23 ajettua GP:tä (Formula1.com / FIA)`;
+        document.getElementById('last-updated').textContent = `Synkronoitu klo ${now} • Klikkaa kuljettajaa nähdäksesi koko profiilin`;
         icon.classList.remove('spin-anim');
       }, 450);
     }
@@ -705,4 +1189,4 @@
     renderCalendar();
   </script>
 </body>
-  </html> 
+      </html> 
