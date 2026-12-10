@@ -29,7 +29,7 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
     .modal-backdrop {
-      background: rgba(5, 6, 10, 0.82);
+      background: rgba(5, 6, 10, 0.84);
       backdrop-filter: blur(8px);
     }
     .live-dot {
@@ -82,7 +82,7 @@
               <span id="api-status-badge">VIRALLISET 2026 TULOKSET</span>
             </span>
           </div>
-          <p id="last-updated" class="text-[11px] text-gray-400">Klikkaa mitä tahansa kuljettajan nimeä avataksesi kuljettajaprofiilin • 23 / 23 GP:tä</p>
+          <p id="last-updated" class="text-[11px] text-gray-400">Klikkaa kuljettajan nimeä avataksesi kuljettajakortin, kuvan ja tilastot • 23 / 23 GP:tä</p>
         </div>
       </div>
 
@@ -202,7 +202,7 @@
             Valmistajien MM (11)
           </button>
         </div>
-        <span class="text-xs text-gray-400">Vinkki: Klikkaa kuljettajan nimeä nähdäksesi kaikki 23 GP-tulosta ja uratilastot</span>
+        <span class="text-xs text-gray-400">Vinkki: Klikkaa kuljettajan nimeä nähdäksesi kuvan, henkilötiedot ja kaikki 23 GP-tulosta</span>
       </div>
 
       <!-- Kuljettajataulukko -->
@@ -310,26 +310,51 @@
 
   <!-- KULJETTAJAPROFIILI-MODAALI -->
   <div id="driver-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 modal-backdrop" onclick="if(event.target === this) closeDriverModal()">
-    <div class="glass-panel border border-white/15 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
-      <!-- Modaalin yläpalkki -->
-      <div id="modal-header" class="p-5 sm:p-6 border-b border-white/10 flex items-start justify-between gap-4 relative overflow-hidden">
+    <div class="glass-panel border border-white/15 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Modaalin yläpalkki ja kuljettajan kuva -->
+      <div id="modal-header" class="p-5 sm:p-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden bg-gradient-to-r from-[#131722] to-[#0d1018]">
         <div id="modal-team-accent" class="absolute inset-x-0 top-0 h-1.5"></div>
-        <div class="flex items-center gap-4">
-          <div id="modal-car-number" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center font-black italic text-2xl sm:text-3xl f1-font bg-white/5 border border-white/10 shrink-0">
-            12
+
+        <div class="flex items-center gap-4 sm:gap-5">
+          <!-- Kuljettajan muotokuva -->
+          <div id="modal-photo-wrap" class="relative w-20 h-24 sm:w-24 sm:h-28 rounded-2xl overflow-hidden bg-[#1a1f2e] border-2 shrink-0 shadow-lg flex items-end justify-center">
+            <img id="modal-driver-photo" src="" alt="" class="w-full h-full object-cover object-top" />
+            <span id="modal-car-number" class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-sm font-black italic text-xs f1-font border border-white/15">
+              #12
+            </span>
           </div>
-          <div>
+
+          <!-- Henkilötiedot & Bio -->
+          <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
               <span id="modal-team-badge" class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-white/10">Mercedes</span>
-              <span id="modal-rank-badge" class="text-xs font-bold text-gray-300 bg-white/5 px-2.5 py-0.5 rounded border border-white/10">MM-sija #1</span>
-              <span id="modal-nationality" class="text-xs text-gray-400">Italia</span>
+              <span id="modal-rank-badge" class="text-xs font-bold text-gray-200 bg-white/5 px-2.5 py-0.5 rounded border border-white/10">MM-sija #1</span>
+              <span id="modal-nationality" class="text-xs font-medium text-gray-300">🇮🇹 Italia</span>
             </div>
-            <h2 id="modal-driver-name" class="text-2xl sm:text-3xl font-black f1-font uppercase text-white mt-1 tracking-tight">Kimi Antonelli</h2>
-            <p id="modal-bio-meta" class="text-xs text-gray-400 mt-0.5">Syntynyt 25.8.2006 • F1-debyytti: 2025</p>
+            <h2 id="modal-driver-name" class="text-2xl sm:text-3xl font-black f1-font uppercase text-white mt-1.5 tracking-tight truncate">Andrea Kimi Antonelli</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1 mt-2 text-xs text-gray-300">
+              <div class="flex items-center gap-1.5">
+                <span class="text-gray-500">Syntymäaika:</span>
+                <span id="modal-dob" class="font-semibold text-white">25.08.2006 (20 v.)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-gray-500">Syntymäpaikka:</span>
+                <span id="modal-birthplace" class="font-semibold text-white truncate">Bologna, Italia</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-gray-500">F1-debyytti:</span>
+                <span id="modal-debut" class="font-semibold text-white">2025 (Australian GP)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-gray-500">Pituus / Numero:</span>
+                <span id="modal-physical" class="font-semibold text-white">180 cm • #12</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <button onclick="closeDriverModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white transition cursor-pointer shrink-0" aria-label="Sulje">
+        <button onclick="closeDriverModal()" class="self-end sm:self-start p-2 rounded-xl bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white transition cursor-pointer shrink-0" aria-label="Sulje">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
           </svg>
@@ -359,7 +384,10 @@
     const DRIVERS_2026 = [
       {
         pos: 1, num: 12, code: 'ANT', name: 'Andrea Kimi Antonelli', shortName: 'Kimi Antonelli',
-        nationality: 'Italia', dob: '25.08.2006', debut: 2025,
+        nationality: '🇮🇹 Italia', dob: '25.08.2006', age: 20, birthplace: 'Bologna, Italia', height: '180 cm',
+        debut: '2025 (Australian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/A/ANDANT01_Andrea_Kimi_Antonelli/andant01.png.transform/2col/image.png',
+        bio: 'Italialainen huippulupaus, joka teki F1-debyyttinsä Mercedeksellä kaudella 2025 ja kruunattiin kaudella 2026 historian nuorimmaksi Formula 1 -maailmanmestariksi kymmenellä osakilpailuvoitolla.',
         teamId: 'mercedes', team: 'Mercedes', pts: 442, wins: 10, podiums: 15, poles: 6, fastestLaps: 7, dnf: 1, starts: 23,
         bestFinish: '1. (x10)', bestQual: '1. (x6)', avgFinish: '2.9', avgGrid: '2.8',
         career: { titles: 1, starts: 47, wins: 10, podiums: 18, poles: 6, pts: 592 },
@@ -370,7 +398,10 @@
       },
       {
         pos: 2, num: 3, code: 'VER', name: 'Max Verstappen', shortName: 'Max Verstappen',
-        nationality: 'Alankomaat', dob: '30.09.1997', debut: 2015,
+        nationality: '🇳🇱 Alankomaat', dob: '30.09.1997', age: 29, birthplace: 'Hasselt, Belgia', height: '181 cm',
+        debut: '2015 (Australian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/M/MAXVER01_Max_Verstappen/maxver01.png.transform/2col/image.png',
+        bio: 'Nelinkertainen maailmanmestari (2021–2024), joka ajoi kaudella 2026 Red Bull Racingin uudella voimayksiköllä vahvan loppukauden ja otti viisi osakilpailuvoittoa.',
         teamId: 'red_bull', team: 'Red Bull Racing', pts: 341, wins: 5, podiums: 11, poles: 3, fastestLaps: 4, dnf: 3, starts: 23,
         bestFinish: '1. (x5)', bestQual: '1. (x3)', avgFinish: '4.1', avgGrid: '3.9',
         career: { titles: 4, starts: 232, wins: 68, podiums: 123, poles: 43, pts: 3364.5 },
@@ -381,7 +412,10 @@
       },
       {
         pos: 3, num: 63, code: 'RUS', name: 'George Russell', shortName: 'George Russell',
-        nationality: 'Iso-Britannia', dob: '15.02.1998', debut: 2019,
+        nationality: '🇬🇧 Iso-Britannia', dob: '15.02.1998', age: 28, birthplace: 'King’s Lynn, Iso-Britannia', height: '185 cm',
+        debut: '2019 (Australian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/G/GEORUS01_George_Russell/georus01.png.transform/2col/image.png',
+        bio: 'Brittikuljettaja aloitti kauden 2026 voitolla Australiassa ja varmisti kolmella osakilpailuvoitollaan Mercedekselle ylivoimaisen valmistajien maailmanmestaruuden.',
         teamId: 'mercedes', team: 'Mercedes', pts: 294, wins: 3, podiums: 9, poles: 6, fastestLaps: 3, dnf: 3, starts: 23,
         bestFinish: '1. (x3)', bestQual: '1. (x6)', avgFinish: '4.8', avgGrid: '3.4',
         career: { titles: 0, starts: 151, wins: 6, podiums: 24, poles: 11, pts: 1008 },
@@ -392,7 +426,10 @@
       },
       {
         pos: 4, num: 1, code: 'NOR', name: 'Lando Norris', shortName: 'Lando Norris',
-        nationality: 'Iso-Britannia', dob: '13.11.1999', debut: 2019,
+        nationality: '🇬🇧 Iso-Britannia', dob: '13.11.1999', age: 27, birthplace: 'Bristol, Iso-Britannia', height: '177 cm',
+        debut: '2019 (Australian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LANNOR01_Lando_Norris/lannor01.png.transform/2col/image.png',
+        bio: 'Hallitsevana mestarina kauteen lähtenyt McLaren-tähti voitti kauden aikana Unkarin, Hollannin ja São Paulon osakilpailut sijoittuen MM-sarjassa neljänneksi.',
         teamId: 'mclaren', team: 'McLaren', pts: 284, wins: 3, podiums: 6, poles: 3, fastestLaps: 4, dnf: 3, starts: 22,
         bestFinish: '1. (x3)', bestQual: '1. (x3)', avgFinish: '4.9', avgGrid: '4.2',
         career: { titles: 1, starts: 150, wins: 7, podiums: 32, poles: 12, pts: 1291 },
@@ -403,7 +440,10 @@
       },
       {
         pos: 5, num: 44, code: 'HAM', name: 'Lewis Hamilton', shortName: 'Lewis Hamilton',
-        nationality: 'Iso-Britannia', dob: '07.01.1985', debut: 2007,
+        nationality: '🇬🇧 Iso-Britannia', dob: '07.01.1985', age: 41, birthplace: 'Stevenage, Iso-Britannia', height: '174 cm',
+        debut: '2007 (Australian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LEWHAM01_Lewis_Hamilton/lewham01.png.transform/2col/image.png',
+        bio: 'Seitsenkertainen maailmanmestari saavutti kaudella 2026 ensimmäisen GP-voittonsa Ferrarin punaisissa Katalonian osakilpailussa ja keräsi tasaisesti pisteitä koko kauden.',
         teamId: 'ferrari', team: 'Ferrari', pts: 283, wins: 1, podiums: 6, poles: 1, fastestLaps: 2, dnf: 1, starts: 23,
         bestFinish: '1. (x1)', bestQual: '1. (x1)', avgFinish: '4.8', avgGrid: '5.1',
         career: { titles: 7, starts: 379, wins: 106, podiums: 208, poles: 105, pts: 5145.5 },
@@ -414,7 +454,10 @@
       },
       {
         pos: 6, num: 16, code: 'LEC', name: 'Charles Leclerc', shortName: 'Charles Leclerc',
-        nationality: 'Monaco', dob: '16.10.1997', debut: 2018,
+        nationality: '🇲🇨 Monaco', dob: '16.10.1997', age: 29, birthplace: 'Monte Carlo, Monaco', height: '180 cm',
+        debut: '2018 (Australian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/C/CHALEC01_Charles_Leclerc/chalec01.png.transform/2col/image.png',
+        bio: 'Monacolaiskuljettaja ajoi Ferrarilla kuusi palkintopallisijaa ja vakuuttavan kotivoiton tapaisen voiton Silverstonen Britannian GP:ssä.',
         teamId: 'ferrari', team: 'Ferrari', pts: 262, wins: 1, podiums: 6, poles: 3, fastestLaps: 2, dnf: 2, starts: 23,
         bestFinish: '1. (x1)', bestQual: '1. (x3)', avgFinish: '5.2', avgGrid: '4.6',
         career: { titles: 0, starts: 170, wins: 9, podiums: 49, poles: 29, pts: 1692 },
@@ -425,7 +468,10 @@
       },
       {
         pos: 7, num: 81, code: 'PIA', name: 'Oscar Piastri', shortName: 'Oscar Piastri',
-        nationality: 'Australia', dob: '06.04.2001', debut: 2023,
+        nationality: '🇦🇺 Australia', dob: '06.04.2001', age: 25, birthplace: 'Melbourne, Australia', height: '178 cm',
+        debut: '2023 (Bahrainin GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/O/OSCPIA01_Oscar_Piastri/oscpia01.png.transform/2col/image.png',
+        bio: 'Australialainen McLaren-kuljettaja nousi palkintopallille viidesti ja päätti kauden kolmen peräkkäisen palkintopallisijan putkeen Las Vegasissa, Qatarissa ja Abu Dhabissa.',
         teamId: 'mclaren', team: 'McLaren', pts: 200, wins: 0, podiums: 5, poles: 0, fastestLaps: 1, dnf: 1, starts: 21,
         bestFinish: '2. (x3)', bestQual: '2. (x2)', avgFinish: '5.9', avgGrid: '5.8',
         career: { titles: 0, starts: 67, wins: 2, podiums: 15, poles: 0, pts: 589 },
@@ -436,7 +482,10 @@
       },
       {
         pos: 8, num: 6, code: 'HAD', name: 'Isack Hadjar', shortName: 'Isack Hadjar',
-        nationality: 'Ranska', dob: '28.09.2004', debut: 2025,
+        nationality: '🇫🇷 Ranska', dob: '28.09.2004', age: 22, birthplace: 'Pariisi, Ranska', height: '167 cm',
+        debut: '2025 (Australian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/I/ISAHAD01_Isack_Hadjar/isahad01.png.transform/2col/image.png',
+        bio: 'Red Bull Racingin edustustalliin noussut ranskalaislupaus ajoi uransa ensimmäiset palkintopallisijat (Monacossa, Bakussa ja Interlagosissa) sekä paalupaikan Abu Dhabin päätöskisassa.',
         teamId: 'red_bull', team: 'Red Bull Racing', pts: 130, wins: 0, podiums: 3, poles: 1, fastestLaps: 0, dnf: 3, starts: 20,
         bestFinish: '3. (x3)', bestQual: '1. (x1)', avgFinish: '7.4', avgGrid: '7.1',
         career: { titles: 0, starts: 44, wins: 0, podiums: 3, poles: 1, pts: 152 },
@@ -447,7 +496,10 @@
       },
       {
         pos: 9, num: 30, code: 'LAW', name: 'Liam Lawson', shortName: 'Liam Lawson',
-        nationality: 'Uusi-Seelanti', dob: '11.02.2002', debut: 2023,
+        nationality: '🇳🇿 Uusi-Seelanti', dob: '11.02.2002', age: 24, birthplace: 'Hastings, Uusi-Seelanti', height: '175 cm',
+        debut: '2023 (Hollannin GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LIALAW01_Liam_Lawson/lialaw01.png.transform/2col/image.png',
+        bio: 'Racing Bullsin ykköskuljettajana ajanut uusiseelantilainen oli keskikastin tasaisin pistehai keräten peräti 91 pistettä ja johdattaen tallinsa valmistajien viidenneksi.',
         teamId: 'racing_bulls', team: 'Racing Bulls', pts: 91, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 2, starts: 23,
         bestFinish: '5. (x2)', bestQual: '6. (x3)', avgFinish: '8.8', avgGrid: '8.9',
         career: { titles: 0, starts: 58, wins: 0, podiums: 0, poles: 0, pts: 121 },
@@ -458,7 +510,10 @@
       },
       {
         pos: 10, num: 10, code: 'GAS', name: 'Pierre Gasly', shortName: 'Pierre Gasly',
-        nationality: 'Ranska', dob: '07.02.1996', debut: 2017,
+        nationality: '🇫🇷 Ranska', dob: '07.02.1996', age: 30, birthplace: 'Rouen, Ranska', height: '177 cm',
+        debut: '2017 (Malesian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/P/PIEGAS01_Pierre_Gasly/piegas01.png.transform/2col/image.png',
+        bio: 'Kokenut ranskalaiskuljettaja toi Alpinelle kauden kohokohdan ajamalla yllätyspaalupaikan Monzan Italian GP:ssä sekä viidennen sijan São Paulossa.',
         teamId: 'alpine', team: 'Alpine', pts: 54, wins: 0, podiums: 0, poles: 1, fastestLaps: 0, dnf: 2, starts: 23,
         bestFinish: '5. (x1)', bestQual: '1. (x1)', avgFinish: '10.6', avgGrid: '10.1',
         career: { titles: 0, starts: 200, wins: 1, podiums: 5, poles: 1, pts: 490 },
@@ -469,7 +524,10 @@
       },
       {
         pos: 11, num: 36, code: 'LIN', name: 'Arvid Lindblad', shortName: 'Arvid Lindblad',
-        nationality: 'Iso-Britannia', dob: '08.08.2007', debut: 2026,
+        nationality: '🇬🇧 Iso-Britannia', dob: '08.08.2007', age: 19, birthplace: 'Virginia Water, Iso-Britannia', height: '176 cm',
+        debut: '2026 (Australian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/A/ARVLIN01_Arvid_Lindblad/arvlin01.png.transform/2col/image.png',
+        bio: 'Kauden 2026 nuorin tulokaskuljettaja ajoi pisteille heti avauskilpailussaan Melbournessa ja vakiinnutti paikkansa Racing Bullsin kisakuljettajana.',
         teamId: 'racing_bulls', team: 'Racing Bulls', pts: 38, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 4, starts: 22,
         bestFinish: '6. (x2)', bestQual: '7. (x2)', avgFinish: '11.4', avgGrid: '11.2',
         career: { titles: 0, starts: 22, wins: 0, podiums: 0, poles: 0, pts: 38 },
@@ -480,7 +538,10 @@
       },
       {
         pos: 12, num: 43, code: 'COL', name: 'Franco Colapinto', shortName: 'Franco Colapinto',
-        nationality: 'Argentiina', dob: '27.05.2003', debut: 2024,
+        nationality: '🇦🇷 Argentiina', dob: '27.05.2003', age: 23, birthplace: 'Pilar, Argentiina', height: '174 cm',
+        debut: '2024 (Italian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/F/FRACOL01_Franco_Colapinto/fracol01.png.transform/2col/image.png',
+        bio: 'Argentiinalaiskuljettaja ajoi ensimmäisen täyden F1-kautensa Alpinella keräten 35 pistettä ja kolme kuudetta sijaa.',
         teamId: 'alpine', team: 'Alpine', pts: 35, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 3, starts: 23,
         bestFinish: '6. (x3)', bestQual: '8. (x2)', avgFinish: '11.8', avgGrid: '12.1',
         career: { titles: 0, starts: 48, wins: 0, podiums: 0, poles: 0, pts: 40 },
@@ -491,7 +552,10 @@
       },
       {
         pos: 13, num: 87, code: 'BEA', name: 'Oliver Bearman', shortName: 'Oliver Bearman',
-        nationality: 'Iso-Britannia', dob: '08.05.2005', debut: 2024,
+        nationality: '🇬🇧 Iso-Britannia', dob: '08.05.2005', age: 21, birthplace: 'Chelmsford, Iso-Britannia', height: '184 cm',
+        debut: '2024 (Saudi-Arabian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/O/OLIBEA01_Oliver_Bearman/olibea01.png.transform/2col/image.png',
+        bio: 'Haas F1 Teamin brittikuljettaja säväytti alkukaudesta ajamalla Kiinan GP:ssä viidenneksi ja toi tallilleen valtaosan kauden MM-pisteistä.',
         teamId: 'haas', team: 'Haas F1 Team', pts: 24, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 5, starts: 23,
         bestFinish: '5. (x1)', bestQual: '8. (x1)', avgFinish: '12.5', avgGrid: '12.4',
         career: { titles: 0, starts: 50, wins: 0, podiums: 0, poles: 0, pts: 43 },
@@ -502,7 +566,10 @@
       },
       {
         pos: 14, num: 5, code: 'BOR', name: 'Gabriel Bortoleto', shortName: 'Gabriel Bortoleto',
-        nationality: 'Brasilia', dob: '14.10.2004', debut: 2025,
+        nationality: '🇧🇷 Brasilia', dob: '14.10.2004', age: 22, birthplace: 'Osasco, Brasilia', height: '175 cm',
+        debut: '2025 (Australian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/G/GABBOR01_Gabriel_Bortoleto/gabbor01.png.transform/2col/image.png',
+        bio: 'Audin tehdastallin debyyttikaudella ajanut brasilialaiskuljettaja toi merkille sen historian ensimmäiset MM-pisteet Australian avauskilpailussa.',
         teamId: 'audi', team: 'Audi', pts: 15, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 3, starts: 22,
         bestFinish: '8. (x3)', bestQual: '9. (x2)', avgFinish: '13.2', avgGrid: '13.5',
         career: { titles: 0, starts: 46, wins: 0, podiums: 0, poles: 0, pts: 24 },
@@ -513,7 +580,10 @@
       },
       {
         pos: 15, num: 27, code: 'HUL', name: 'Nico Hülkenberg', shortName: 'Nico Hülkenberg',
-        nationality: 'Saksa', dob: '19.08.1987', debut: 2010,
+        nationality: '🇩🇪 Saksa', dob: '19.08.1987', age: 39, birthplace: 'Emmerich am Rhein, Saksa', height: '184 cm',
+        debut: '2010 (Bahrainin GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/N/NICHUL01_Nico_Hulkenberg/nichul01.png.transform/2col/image.png',
+        bio: 'Saksalaiskonkari toi arvokasta kokemusta Audin tehdastiimin avauskaudelle ja ajoi pisteille viidessä osakilpailussa.',
         teamId: 'audi', team: 'Audi', pts: 14, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 3, starts: 22,
         bestFinish: '8. (x2)', bestQual: '10. (x2)', avgFinish: '13.4', avgGrid: '13.3',
         career: { titles: 0, starts: 251, wins: 0, podiums: 0, poles: 1, pts: 604 },
@@ -524,7 +594,10 @@
       },
       {
         pos: 16, num: 55, code: 'SAI', name: 'Carlos Sainz Jr.', shortName: 'Carlos Sainz Jr.',
-        nationality: 'Espanja', dob: '01.09.1994', debut: 2015,
+        nationality: '🇪🇸 Espanja', dob: '01.09.1994', age: 32, birthplace: 'Madrid, Espanja', height: '178 cm',
+        debut: '2015 (Australian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/C/CARSAI01_Carlos_Sainz/carsai01.png.transform/2col/image.png',
+        bio: 'Williams-tallin kokenut espanjalaiskuljettaja sopeutui haastavaan kauteen ja keräsi 11 pistettä parhaana tuloksenaan Las Vegasin 8. sija.',
         teamId: 'williams', team: 'Williams', pts: 11, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 3, starts: 23,
         bestFinish: '8. (x1)', bestQual: '10. (x1)', avgFinish: '13.9', avgGrid: '13.8',
         career: { titles: 0, starts: 231, wins: 4, podiums: 27, poles: 6, pts: 1312.5 },
@@ -535,7 +608,10 @@
       },
       {
         pos: 17, num: 31, code: 'OCO', name: 'Esteban Ocon', shortName: 'Esteban Ocon',
-        nationality: 'Ranska', dob: '17.09.1996', debut: 2016,
+        nationality: '🇫🇷 Ranska', dob: '17.09.1996', age: 30, birthplace: 'Évreux, Ranska', height: '186 cm',
+        debut: '2016 (Belgian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/E/ESTOCO01_Esteban_Ocon/estoco01.png.transform/2col/image.png',
+        bio: 'Ranskalaiskuljettaja ajoi Haasin väreissä 18 osakilpailua keräten seitsemän pistettä, parhaana suorituksenaan Bakun kahdeksas sija.',
         teamId: 'haas', team: 'Haas F1 Team', pts: 7, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 1, starts: 18,
         bestFinish: '8. (x1)', bestQual: '12. (x1)', avgFinish: '14.5', avgGrid: '14.7',
         career: { titles: 0, starts: 174, wins: 1, podiums: 4, poles: 0, pts: 472 },
@@ -546,7 +622,10 @@
       },
       {
         pos: 18, num: 14, code: 'ALO', name: 'Fernando Alonso', shortName: 'Fernando Alonso',
-        nationality: 'Espanja', dob: '29.07.1981', debut: 2001,
+        nationality: '🇪🇸 Espanja', dob: '29.07.1981', age: 45, birthplace: 'Oviedo, Espanja', height: '171 cm',
+        debut: '2001 (Australian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/F/FERALO01_Fernando_Alonso/feralo01.png.transform/2col/image.png',
+        bio: 'Sarjan kokenein kuljettaja ja kaksinkertainen maailmanmestari toi Aston Martinille sen kaikki kauden seitsemän MM-pistettä.',
         teamId: 'aston_martin', team: 'Aston Martin', pts: 7, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 7, starts: 23,
         bestFinish: '8. (x1)', bestQual: '11. (x2)', avgFinish: '14.6', avgGrid: '14.2',
         career: { titles: 2, starts: 426, wins: 32, podiums: 106, poles: 22, pts: 2364 },
@@ -557,7 +636,10 @@
       },
       {
         pos: 19, num: 23, code: 'ALB', name: 'Alexander Albon', shortName: 'Alexander Albon',
-        nationality: 'Thaimaa', dob: '23.03.1996', debut: 2019,
+        nationality: '🇹🇭 Thaimaa', dob: '23.03.1996', age: 30, birthplace: 'Lontoo, Iso-Britannia', height: '186 cm',
+        debut: '2019 (Australian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/A/ALEALB01_Alexander_Albon/alealb01.png.transform/2col/image.png',
+        bio: 'Thaimaalais-brittiläinen Williams-kuljettaja ajoi pisteille Miamissa ja Monacossa keräten yhteensä viisi MM-pistettä.',
         teamId: 'williams', team: 'Williams', pts: 5, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 4, starts: 21,
         bestFinish: '8. (x1)', bestQual: '13. (x1)', avgFinish: '15.2', avgGrid: '15.4',
         career: { titles: 0, starts: 127, wins: 0, podiums: 2, poles: 0, pts: 263 },
@@ -568,7 +650,10 @@
       },
       {
         pos: 20, num: 22, code: 'TSU', name: 'Yūki Tsunoda', shortName: 'Yūki Tsunoda',
-        nationality: 'Japani', dob: '11.05.2000', debut: 2021,
+        nationality: '🇯🇵 Japani', dob: '11.05.2000', age: 26, birthplace: 'Sagamihara, Japani', height: '159 cm',
+        debut: '2021 (Bahrainin GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/Y/YUKTSU01_Yuki_Tsunoda/yuktsu01.png.transform/2col/image.png',
+        bio: 'Japanilaiskuljettaja tuurasi Racing Bullsilla kolmessa Euroopan osakilpailussa syksyllä ja nappasi yhden pisteen Monzan Italian GP:stä.',
         teamId: 'racing_bulls', team: 'Racing Bulls', pts: 1, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 0, starts: 3,
         bestFinish: '10. (x1)', bestQual: '11. (x1)', avgFinish: '11.3', avgGrid: '11.7',
         career: { titles: 0, starts: 112, wins: 0, podiums: 0, poles: 0, pts: 109 },
@@ -579,7 +664,10 @@
       },
       {
         pos: 21, num: 50, code: 'HIR', name: 'Ryō Hirakawa', shortName: 'Ryō Hirakawa',
-        nationality: 'Japani', dob: '07.03.1994', debut: 2026,
+        nationality: '🇯🇵 Japani', dob: '07.03.1994', age: 32, birthplace: 'Kure, Japani', height: '176 cm',
+        debut: '2026 (Meksikon GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/R/RYOHIR01_Ryo_Hirakawa/ryohir01.png.transform/2col/image.png',
+        bio: 'Kestävyysajojen maailmanmestari teki F1-kisadebyyttinsä Meksikon GP:ssä Haasin ratissa ja ajoi heti pisteille kymmenenneksi.',
         teamId: 'haas', team: 'Haas F1 Team', pts: 1, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 0, starts: 1,
         bestFinish: '10. (x1)', bestQual: '14. (x1)', avgFinish: '10.0', avgGrid: '14.0',
         career: { titles: 0, starts: 1, wins: 0, podiums: 0, poles: 0, pts: 1 },
@@ -590,7 +678,10 @@
       },
       {
         pos: 22, num: 18, code: 'STR', name: 'Lance Stroll', shortName: 'Lance Stroll',
-        nationality: 'Kanada', dob: '29.10.1998', debut: 2017,
+        nationality: '🇨🇦 Kanada', dob: '29.10.1998', age: 28, birthplace: 'Montreal, Kanada', height: '182 cm',
+        debut: '2017 (Australian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LANSTR01_Lance_Stroll/lanstr01.png.transform/2col/image.png',
+        bio: 'Kanadalaiskuljettaja ajoi Aston Martinin vaikealla kaudella parhaimmillaan 11. sijalle ja jäi pisteittä.',
         teamId: 'aston_martin', team: 'Aston Martin', pts: 0, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 8, starts: 23,
         bestFinish: '11. (x2)', bestQual: '14. (x1)', avgFinish: '16.8', avgGrid: '17.2',
         career: { titles: 0, starts: 191, wins: 0, podiums: 3, poles: 1, pts: 306 },
@@ -601,7 +692,10 @@
       },
       {
         pos: 23, num: 77, code: 'BOT', name: 'Valtteri Bottas', shortName: 'Valtteri Bottas',
-        nationality: 'Suomi', dob: '28.08.1989', debut: 2013,
+        nationality: '🇫🇮 Suomi', dob: '28.08.1989', age: 37, birthplace: 'Nastola, Suomi', height: '173 cm',
+        debut: '2013 (Australian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/V/VALBOT01_Valtteri_Bottas/valbot01.png.transform/2col/image.png',
+        bio: 'Suomalaiskonkari johti uuden yhdysvaltalaisen Cadillacin tehdastallin avauskautta F1-sarjassa kukistaen tallikaverinsa Sergio Pérezin sekä aika-ajoissa että kilpailuissa.',
         teamId: 'cadillac', team: 'Cadillac', pts: 0, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 6, starts: 22,
         bestFinish: '11. (x1)', bestQual: '13. (x1)', avgFinish: '16.5', avgGrid: '16.9',
         career: { titles: 0, starts: 268, wins: 10, podiums: 67, poles: 20, pts: 1797 },
@@ -612,7 +706,10 @@
       },
       {
         pos: 24, num: 11, code: 'PER', name: 'Sergio Pérez', shortName: 'Sergio Pérez',
-        nationality: 'Meksiko', dob: '26.01.1990', debut: 2011,
+        nationality: '🇲🇽 Meksiko', dob: '26.01.1990', age: 36, birthplace: 'Guadalajara, Meksiko', height: '173 cm',
+        debut: '2011 (Australian GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/S/SERPER01_Sergio_Perez/serper01.png.transform/2col/image.png',
+        bio: 'Meksikolaiskuljettaja palasi F1-lähtöruudukkoon Cadillacin uuden tehdastallin kuljettajana kaudella 2026.',
         teamId: 'cadillac', team: 'Cadillac', pts: 0, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 4, starts: 23,
         bestFinish: '12. (x2)', bestQual: '15. (x1)', avgFinish: '17.1', avgGrid: '17.5',
         career: { titles: 0, starts: 304, wins: 6, podiums: 39, poles: 3, pts: 1638 },
@@ -623,7 +720,10 @@
       },
       {
         pos: 25, num: 97, code: 'CAM', name: 'Rafael Câmara', shortName: 'Rafael Câmara',
-        nationality: 'Brasilia', dob: '05.05.2005', debut: 2026,
+        nationality: '🇧🇷 Brasilia', dob: '05.05.2005', age: 21, birthplace: 'Recife, Brasilia', height: '176 cm',
+        debut: '2026 (Singaporen GP)',
+        photo: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/R/RAFCAM01_Rafael_Camara/rafcam01.png.transform/2col/image.png',
+        bio: 'Ferrarin kuljettaja-akatemiaan kuuluva brasilialaislupaus ajoi kolme osakilpailua Haas F1 Teamin autolla loppukaudesta.',
         teamId: 'haas', team: 'Haas F1 Team', pts: 0, wins: 0, podiums: 0, poles: 0, fastestLaps: 0, dnf: 0, starts: 3,
         bestFinish: '14. (x1)', bestQual: '16. (x1)', avgFinish: '15.3', avgGrid: '16.7',
         career: { titles: 0, starts: 3, wins: 0, podiums: 0, poles: 0, pts: 0 },
@@ -674,7 +774,6 @@
       { r: 23, date: '06.12.', gp: 'Abu Dhabin GP', circuit: 'Yas Marina', winner: 'Max Verstappen', winnerCode: 'VER', teamId: 'red_bull', time: '1:27:36.635', pole: 'Isack Hadjar' }
     ];
 
-    // Lasketaan kumulatiivinen pistekehitys
     DRIVERS_2026.forEach(d => {
       let sum = 0;
       d.history = d.roundPts.map(p => {
@@ -682,6 +781,23 @@
         return sum;
       });
     });
+
+    function getDriverFallbackSvg(d, color) {
+      const initials = d.shortName.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="280" viewBox="0 0 240 280">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e2436"/>
+            <stop offset="100%" stop-color="#0f131d"/>
+          </linearGradient>
+        </defs>
+        <rect width="240" height="280" fill="url(#g)"/>
+        <circle cx="120" cy="96" r="44" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="2"/>
+        <path d="M52 248c0-42 30-72 68-72s68 30 68 72" fill="${color}" fill-opacity="0.18" stroke="${color}" stroke-width="2"/>
+        <text x="120" y="108" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="32">${initials}</text>
+      </svg>`;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    }
 
     function openDriverModal(code) {
       const d = DRIVERS_2026.find(x => x.code === code);
@@ -694,10 +810,21 @@
       const pointsFinishes = d.roundPts.filter(p => p > 0).length;
 
       document.getElementById('modal-team-accent').style.backgroundColor = color;
+
+      const photoWrap = document.getElementById('modal-photo-wrap');
+      photoWrap.style.borderColor = `${color}88`;
+
+      const photoImg = document.getElementById('modal-driver-photo');
+      photoImg.alt = d.name;
+      photoImg.onerror = () => {
+        photoImg.onerror = null;
+        photoImg.src = getDriverFallbackSvg(d, color);
+      };
+      photoImg.src = d.photo;
+
       const numBox = document.getElementById('modal-car-number');
-      numBox.textContent = d.num;
+      numBox.textContent = `#${d.num}`;
       numBox.style.color = color;
-      numBox.style.borderColor = `${color}55`;
 
       const teamBadge = document.getElementById('modal-team-badge');
       teamBadge.textContent = d.team;
@@ -707,7 +834,10 @@
       document.getElementById('modal-rank-badge').textContent = `MM-sija #${d.pos}`;
       document.getElementById('modal-nationality').textContent = d.nationality;
       document.getElementById('modal-driver-name').textContent = d.name;
-      document.getElementById('modal-bio-meta').textContent = `Syntynyt: ${d.dob} • F1-debyytti: ${d.debut} • Koodi: ${d.code}`;
+      document.getElementById('modal-dob').textContent = `${d.dob} (${d.age} v.)`;
+      document.getElementById('modal-birthplace').textContent = d.birthplace;
+      document.getElementById('modal-debut').textContent = d.debut;
+      document.getElementById('modal-physical').textContent = `${d.height} • #${d.num}`;
 
       // Pieni kuljettajakohtainen pistekehityskäyrä SVG:nä
       const W = 740, H = 150, padL = 32, padR = 14, padT = 14, padB = 22;
@@ -763,10 +893,15 @@
       }).join('');
 
       document.getElementById('modal-body').innerHTML = `
+        <!-- Kuljettajan esittelyteksti -->
+        <div class="bg-white/[0.03] rounded-xl p-4 border-l-4 text-xs sm:text-sm text-gray-300 leading-relaxed" style="border-left-color:${color}">
+          ${d.bio}
+        </div>
+
         <!-- Kauden 2026 keskeiset tunnusluvut -->
         <div>
           <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-400 mb-3">Kauden 2026 suoritustilastot</h4>
-          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
             <div class="bg-white/[0.04] rounded-xl p-3 border border-white/10">
               <div class="text-[10px] uppercase text-gray-400">MM-pisteet</div>
               <div class="text-xl font-black f1-font text-white mt-0.5">${d.pts}</div>
@@ -794,18 +929,18 @@
           </div>
         </div>
 
-        <!-- Lisäanalytiikka & Tallikaveri H2H -->
+        <!-- Lisäanalytiikka & F1-uratilastot -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-white/[0.03] rounded-xl p-4 border border-white/10 space-y-2.5 text-xs">
-            <div class="font-extrabold uppercase tracking-wider text-gray-300">Kauden 2026 tarkempi analytiikka</div>
-            <div class="flex justify-between py-1 border-b border-white/5"><span class="text-gray-400">Osallistutut GP:t:</span><span class="font-bold text-white">${d.starts} / 23</span></div>
-            <div class="flex justify-between py-1 border-b border-white/5"><span class="text-gray-400">Pistesijoitukset:</span><span class="font-bold text-white">${pointsFinishes} kilpailua</span></div>
-            <div class="flex justify-between py-1 border-b border-white/5"><span class="text-gray-400">Keskimääräinen lähtöruutu / maaliintulo:</span><span class="font-bold text-white">${d.avgGrid} / ${d.avgFinish}</span></div>
-            <div class="flex justify-between py-1"><span class="text-gray-400">Keskeytykset (DNF):</span><span class="font-bold text-white">${d.dnf}</span></div>
+          <div class="bg-white/[0.03] rounded-xl p-4 border border-white/10 space-y-2 text-xs">
+            <div class="font-extrabold uppercase tracking-wider text-gray-300 mb-1">Henkilö- ja kausitiedot 2026</div>
+            <div class="flex justify-between py-1 border-b border-white/5"><span class="text-gray-400">Syntymäaika ja -paikka:</span><span class="font-bold text-white text-right">${d.dob} • ${d.birthplace}</span></div>
+            <div class="flex justify-between py-1 border-b border-white/5"><span class="text-gray-400">Paras kisasijoitus / Aika-ajo:</span><span class="font-bold text-white">${d.bestFinish} / ${d.bestQual}</span></div>
+            <div class="flex justify-between py-1 border-b border-white/5"><span class="text-gray-400">Keskimääräinen lähtö / maali:</span><span class="font-bold text-white">${d.avgGrid} / ${d.avgFinish}</span></div>
+            <div class="flex justify-between py-1"><span class="text-gray-400">Pistesijoitukset / Keskeytykset:</span><span class="font-bold text-white">${pointsFinishes} GP:tä / ${d.dnf} DNF</span></div>
           </div>
 
-          <div class="bg-white/[0.03] rounded-xl p-4 border border-white/10 space-y-2.5 text-xs">
-            <div class="font-extrabold uppercase tracking-wider text-gray-300">F1-uratilastot yhteensä (2026 lopussa)</div>
+          <div class="bg-white/[0.03] rounded-xl p-4 border border-white/10 space-y-2 text-xs">
+            <div class="font-extrabold uppercase tracking-wider text-gray-300 mb-1">F1-uratilastot yhteensä (2026 lopussa)</div>
             <div class="flex justify-between py-1 border-b border-white/5"><span class="text-gray-400">Maailmanmestaruudet:</span><span class="font-bold text-yellow-400">${d.career.titles}</span></div>
             <div class="flex justify-between py-1 border-b border-white/5"><span class="text-gray-400">GP-startit / Voitot:</span><span class="font-bold text-white">${d.career.starts} starttia / ${d.career.wins} voittoa</span></div>
             <div class="flex justify-between py-1 border-b border-white/5"><span class="text-gray-400">Palkintopallisijat / Paalut:</span><span class="font-bold text-white">${d.career.podiums} podiumia / ${d.career.poles} paalua</span></div>
@@ -915,15 +1050,17 @@
                            d.pos === 2 ? 'bg-gray-400/20 text-gray-200 border-gray-400/40' :
                            d.pos === 3 ? 'bg-amber-600/20 text-amber-500 border-amber-600/40' :
                            'bg-white/5 text-gray-400 border-white/10';
+        const fallback = getDriverFallbackSvg(d, color);
 
         return `
           <tr onclick="openDriverModal('${d.code}')" class="hover:bg-white/[0.05] transition cursor-pointer group">
-            <td class="py-3 px-4">
+            <td class="py-2.5 px-4">
               <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-xs font-extrabold border ${badgeStyle}">${d.pos}</span>
             </td>
-            <td class="py-3 px-4">
+            <td class="py-2.5 px-4">
               <div class="flex items-center gap-3">
-                <span class="w-1 h-8 rounded-full" style="background-color:${color}"></span>
+                <span class="w-1 h-9 rounded-full shrink-0" style="background-color:${color}"></span>
+                <img src="${d.photo}" alt="${d.shortName}" onerror="this.onerror=null;this.src='${fallback}'" class="w-9 h-9 rounded-full object-cover object-top bg-white/5 border border-white/15 shrink-0" />
                 <div>
                   <div class="font-bold text-white group-hover:text-[#e10600] transition flex items-center gap-1.5">
                     <span>${d.shortName}</span>
@@ -933,13 +1070,13 @@
                 </div>
               </div>
             </td>
-            <td class="py-3 px-4 hidden md:table-cell text-gray-300 font-medium">${d.team}</td>
-            <td class="py-3 px-4 text-center hidden sm:table-cell text-gray-300 font-semibold">${d.wins}</td>
-            <td class="py-3 px-4 text-center hidden lg:table-cell text-gray-400">${d.podiums}</td>
-            <td class="py-3 px-4 text-center hidden lg:table-cell text-gray-400">${d.poles}</td>
-            <td class="py-3 px-4 text-center hidden xl:table-cell font-mono text-xs text-gray-400">${avg}</td>
-            <td class="py-3 px-4 text-right font-mono text-xs text-gray-400">${gap}</td>
-            <td class="py-3 px-4 text-right font-black f1-font text-base text-white">${d.pts}</td>
+            <td class="py-2.5 px-4 hidden md:table-cell text-gray-300 font-medium">${d.team}</td>
+            <td class="py-2.5 px-4 text-center hidden sm:table-cell text-gray-300 font-semibold">${d.wins}</td>
+            <td class="py-2.5 px-4 text-center hidden lg:table-cell text-gray-400">${d.podiums}</td>
+            <td class="py-2.5 px-4 text-center hidden lg:table-cell text-gray-400">${d.poles}</td>
+            <td class="py-2.5 px-4 text-center hidden xl:table-cell font-mono text-xs text-gray-400">${avg}</td>
+            <td class="py-2.5 px-4 text-right font-mono text-xs text-gray-400">${gap}</td>
+            <td class="py-2.5 px-4 text-right font-black f1-font text-base text-white">${d.pts}</td>
           </tr>
         `;
       }).join('') || `<tr><td colspan="9" class="py-8 text-center text-gray-400">Ei hakutuloksia</td></tr>`;
@@ -1177,7 +1314,7 @@
       icon.classList.add('spin-anim');
       setTimeout(() => {
         const now = new Date().toLocaleTimeString('fi-FI', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        document.getElementById('last-updated').textContent = `Synkronoitu klo ${now} • Klikkaa kuljettajaa nähdäksesi koko profiilin`;
+        document.getElementById('last-updated').textContent = `Synkronoitu klo ${now} • Klikkaa kuljettajaa nähdäksesi kuvan ja koko profiilin`;
         icon.classList.remove('spin-anim');
       }, 450);
     }
@@ -1189,4 +1326,4 @@
     renderCalendar();
   </script>
 </body>
-      </html> 
+  </html> 
