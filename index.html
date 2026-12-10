@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>F1 2026 — Live Mestaruustaulukot</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Titillium+Web:ital,wght@0,600;0,700;0,900;1,700&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Inter', sans-serif;
       background-color: #0b0c10;
       color: #f3f4f6;
+      margin: 0;
     }
     .f1-font {
       font-family: 'Titillium Web', sans-serif;
@@ -22,7 +22,7 @@
       background-size: 16px 16px;
     }
     .glass-card {
-      background: rgba(21, 24, 33, 0.85);
+      background: rgba(21, 24, 33, 0.9);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -31,3 +31,216 @@
       animation: pulse-red 2s infinite;
     }
     @keyframes pulse-red {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 6, 0, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(225, 6, 0, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 6, 0, 0); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-custom {
+      animation: spin 0.8s linear infinite;
+    }
+  </style>
+</head>
+<body class="carbon-bg min-h-screen flex flex-col">
+
+  <!-- Yläpalkki -->
+  <header class="border-b border-white/10 bg-[#0b0c10]/95 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-[#e10600] text-white font-black italic text-xl px-2.5 py-1 rounded tracking-tighter f1-font">
+          F1
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-lg sm:text-xl tracking-tight f1-font uppercase text-white">
+              Mestaruustaulukot 2026
+            </h1>
+            <span id="live-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/30">
+              <span class="w-2 h-2 rounded-full bg-[#e10600] live-pulse"></span>
+              <span id="live-status-text">LIVE</span>
+            </span>
+          </div>
+          <p id="last-updated-text" class="text-xs text-gray-400">Alustetaan taulukoita...</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <label class="hidden sm:flex items-center gap-2 text-xs text-gray-300 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10 cursor-pointer hover:bg-white/10 transition">
+          <input type="checkbox" id="auto-refresh-toggle" checked class="accent-[#e10600] rounded">
+          <span>Auto-päivitys (30s)</span>
+        </label>
+        <button id="refresh-btn" onclick="fetchAllLiveData()" class="flex items-center gap-1.5 bg-[#e10600] hover:bg-red-700 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition cursor-pointer">
+          <svg id="refresh-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+          </svg>
+          <span>Päivitä</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Pääsisältö -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Viimeisin / Käynnissä oleva GP -banneri -->
+    <section id="gp-banner" class="glass-card rounded-2xl p-5 border-l-4 border-l-[#e10600] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#e10600] mb-1">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+            <line x1="4" x2="4" y1="22" y2="15"/>
+          </svg>
+          <span id="gp-session-label">Viimeisin osakilpailu</span>
+        </div>
+        <h2 id="gp-name" class="text-xl sm:text-2xl font-black f1-font uppercase text-white">—</h2>
+        <p id="gp-circuit" class="text-sm text-gray-400">—</p>
+      </div>
+
+      <!-- Podium -->
+      <div id="gp-podium" class="grid grid-cols-3 gap-2 sm:gap-3 w-full lg:w-auto">
+        <div class="bg-white/5 rounded-xl p-2.5 border border-white/10 text-center min-w-[100px]">
+          <div class="text-xs font-bold text-yellow-400">1. SIJA</div>
+          <div id="podium-1" class="font-bold text-sm truncate mt-0.5 text-white">—</div>
+        </div>
+        <div class="bg-white/5 rounded-xl p-2.5 border border-white/10 text-center min-w-[100px]">
+          <div class="text-xs font-bold text-gray-300">2. SIJA</div>
+          <div id="podium-2" class="font-bold text-sm truncate mt-0.5 text-white">—</div>
+        </div>
+        <div class="bg-white/5 rounded-xl p-2.5 border border-white/10 text-center min-w-[100px]">
+          <div class="text-xs font-bold text-amber-600">3. SIJA</div>
+          <div id="podium-3" class="font-bold text-sm truncate mt-0.5 text-white">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Yhteenvetokortit -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass-card rounded-xl p-4">
+        <div class="text-xs text-gray-400 uppercase font-semibold">MM-sarjan kärki (Kuljettajat)</div>
+        <div id="stat-leader-driver" class="text-lg font-black f1-font uppercase text-white mt-1">—</div>
+        <div id="stat-leader-driver-pts" class="text-xs text-[#e10600] font-bold mt-0.5">0 pistettä</div>
+      </div>
+      <div class="glass-card rounded-xl p-4">
+        <div class="text-xs text-gray-400 uppercase font-semibold">MM-sarjan kärki (Tallit)</div>
+        <div id="stat-leader-team" class="text-lg font-black f1-font uppercase text-white mt-1">—</div>
+        <div id="stat-leader-team-pts" class="text-xs text-[#e10600] font-bold mt-0.5">0 pistettä</div>
+      </div>
+      <div class="glass-card rounded-xl p-4">
+        <div class="text-xs text-gray-400 uppercase font-semibold">Kärkikaksikon ero</div>
+        <div id="stat-gap" class="text-lg font-black f1-font uppercase text-white mt-1">—</div>
+        <div id="stat-gap-sub" class="text-xs text-gray-400 mt-0.5">1. vs 2. sija</div>
+      </div>
+      <div class="glass-card rounded-xl p-4">
+        <div class="text-xs text-gray-400 uppercase font-semibold">Ajetut osakilpailut</div>
+        <div id="stat-rounds" class="text-lg font-black f1-font uppercase text-white mt-1">—</div>
+        <div id="stat-data-source" class="text-xs text-emerald-400 mt-0.5">Valmis</div>
+      </div>
+    </section>
+
+    <!-- Välilehdet ja haku -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex bg-[#151821] p-1 rounded-xl border border-white/10 w-fit">
+        <button onclick="switchTab('drivers')" id="tab-drivers" class="px-4 py-2 rounded-lg text-sm font-bold transition bg-[#e10600] text-white cursor-pointer">
+          Kuljettajat
+        </button>
+        <button onclick="switchTab('constructors')" id="tab-constructors" class="px-4 py-2 rounded-lg text-sm font-bold transition text-gray-400 hover:text-white cursor-pointer">
+          Valmistajat (Tiimit)
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1 sm:w-64">
+          <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="search-input" oninput="renderTables()" placeholder="Hae kuskia tai tallia..." class="w-full bg-[#151821] border border-white/10 rounded-xl pl-9 pr-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#e10600]">
+        </div>
+      </div>
+    </div>
+
+    <!-- Kuljettajien taulukko -->
+    <section id="view-drivers" class="glass-card rounded-2xl overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-white/10 text-xs uppercase text-gray-400 bg-white/[0.02]">
+              <th class="py-3.5 px-4 w-14">Sija</th>
+              <th class="py-3.5 px-4">Kuljettaja</th>
+              <th class="py-3.5 px-4 hidden md:table-cell">Talli</th>
+              <th class="py-3.5 px-4 text-center hidden sm:table-cell">Voitot</th>
+              <th class="py-3.5 px-4 text-right">Ero kärkeen</th>
+              <th class="py-3.5 px-4 text-right">Pisteet</th>
+            </tr>
+          </thead>
+          <tbody id="drivers-tbody" class="divide-y divide-white/5 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Valmistajien taulukko -->
+    <section id="view-constructors" class="glass-card rounded-2xl overflow-hidden hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-white/10 text-xs uppercase text-gray-400 bg-white/[0.02]">
+              <th class="py-3.5 px-4 w-14">Sija</th>
+              <th class="py-3.5 px-4">Valmistaja / Talli</th>
+              <th class="py-3.5 px-4 text-center hidden sm:table-cell">Voitot</th>
+              <th class="py-3.5 px-4 text-right">Ero kärkeen</th>
+              <th class="py-3.5 px-4 text-right">Pisteet</th>
+            </tr>
+          </thead>
+          <tbody id="constructors-tbody" class="divide-y divide-white/5 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const TEAM_COLORS = {
+      red_bull: '#3671C6',
+      ferrari: '#E80020',
+      mercedes: '#27F4D2',
+      mclaren: '#FF8000',
+      aston_martin: '#229971',
+      alpine: '#FF87BC',
+      williams: '#64C4FF',
+      rb: '#6692FF',
+      racing_bulls: '#6692FF',
+      audi: '#F50537',
+      sauber: '#52E252',
+      haas: '#B6BABD',
+      cadillac: '#FFD700'
+    };
+
+    const INITIAL_DATA = {
+      round: '24',
+      raceName: 'Abu Dhabi Grand Prix',
+      circuit: 'Yas Marina Circuit, UAE',
+      podium: ['Max Verstappen', 'Lando Norris', 'Charles Leclerc'],
+      drivers: [
+        { position: '1', points: '437', wins: '8', Driver: { givenName: 'Max', familyName: 'Verstappen' }, Constructors: [{ constructorId: 'red_bull', name: 'Red Bull' }] },
+        { position: '2', points: '398', wins: '5', Driver: { givenName: 'Lando', familyName: 'Norris' }, Constructors: [{ constructorId: 'mclaren', name: 'McLaren' }] },
+        { position: '3', points: '374', wins: '4', Driver: { givenName: 'Charles', familyName: 'Leclerc' }, Constructors: [{ constructorId: 'ferrari', name: 'Ferrari' }] },
+        { position: '4', points: '342', wins: '3', Driver: { givenName: 'Lewis', familyName: 'Hamilton' }, Constructors: [{ constructorId: 'ferrari', name: 'Ferrari' }] },
+        { position: '5', points: '310', wins: '2', Driver: { givenName: 'Oscar', familyName: 'Piastri' }, Constructors: [{ constructorId: 'mclaren', name: 'McLaren' }] },
+        { position: '6', points: '268', wins: '1', Driver: { givenName: 'George', familyName: 'Russell' }, Constructors: [{ constructorId: 'mercedes', name: 'Mercedes' }] },
+        { position: '7', points: '195', wins: '1', Driver: { givenName: 'Kimi', familyName: 'Antonelli' }, Constructors: [{ constructorId: 'mercedes', name: 'Mercedes' }] },
+        { position: '8', points: '142', wins: '0', Driver: { givenName: 'Carlos', familyName: 'Sainz' }, Constructors: [{ constructorId: 'williams', name: 'Williams' }] },
+        { position: '9', points: '118', wins: '0', Driver: { givenName: 'Fernando', familyName: 'Alonso' }, Constructors: [{ constructorId: 'aston_martin', name: 'Aston Martin' }] },
+        { position: '10', points: '86', wins: '0', Driver: { givenName: 'Nico', familyName: 'Hülkenberg' }, Constructors: [{ constructorId: 'audi', name: 'Audi' }] },
+        { position: '11', points: '54', wins: '0', Driver: { givenName: 'Valtteri', familyName: 'Bottas' }, Constructors: [{ constructorId: 'cadillac', name: 'Cadillac' }] },
+        { position: '12', points: '48', wins: '0', Driver: { givenName: 'Pierre', familyName: 'Gasly' }, Constructors: [{ constructorId: 'alpine', name: 'Alpine' }] },
+        { position: '13', points: '41', wins: '0', Driver: { givenName: 'Alexander', familyName: 'Albon' }, Constructors: [{ constructorId: 'williams', name: 'Williams' }] },
+        { position: '14', points: '36', wins: '0', Driver: { givenName: 'Yuki', familyName: 'Tsunoda' }, Constructors: [{ constructorId: 'racing_bulls', name: 'Racing Bulls' }] },
+        { position: '15', points: '29', wins: '0', Driver: { givenName: 'Oliver', familyName: 'Bearman' }, Constructors: [{ constructorId: 'haas', name: 'Haas' }] },
+        { position: '16', points: '22', wins: '0', Driver: { givenName: 'Esteban', familyName: 'Ocon' }, Constructors: [{ constructorId: 'haas', name: 'Haas' }] },
+        { position: '17', points: '18', wins: '0', Driver: { givenName: 'Gabriel', familyName: 'Bortoleto' }, Constructors: [{ constructorId: 'audi', name: 'Audi' }] },
+        { position: '18', points: '14', wins: '0', Driver: { givenName: 'Liam', familyName: 'Lawson' }, Constructors: [{ constructorId: 'red_bull', name: 'Red Bull' }] },
